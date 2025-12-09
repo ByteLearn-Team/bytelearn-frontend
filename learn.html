@@ -27,7 +27,7 @@
       text-align: center;
     }
     body {
-      background: linear-gradient(135deg, #7e22ce 0%, #f472b6 45%, #6366f1 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 30%, #1e3a8a 70%, #312e81 100%);
       background-attachment: fixed;
       position: relative;
       overflow-x: hidden;
@@ -41,13 +41,10 @@
       pointer-events: none;
       z-index: 0;
     }
-    /* decorative overlay must not block page interaction */
     .overlay { 
       position: fixed;
       inset: 0;
       background: rgba(0,0,0,0.35);
-      pointer-events: none;
-      z-index: 0;
     }
     .container {
       position: relative;
@@ -347,8 +344,8 @@
     }
     .card-item {
       position: absolute;
-      width: 480px;
-      height: 350px;
+      width: 440px;
+      height: 318px;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -407,11 +404,11 @@
       z-index: 7;
     }
     .card-front {
-      background: linear-gradient(135deg, rgba(162, 28, 175, 0.4) 0%, rgba(109, 40, 217, 0.4) 100%);
-    }
+       background: linear-gradient(135deg, rgba(30, 58, 138, 0.5) 0%, rgba(67, 56, 202, 0.5) 100%);
+}
     .card-back {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25) 0%, rgba(245, 158, 11, 0.25) 100%);
-    }
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.35) 0%, rgba(147, 197, 253, 0.35) 100%);
+}
    
     .ai-disclaimer {
       padding: 1px 1px;

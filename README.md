@@ -1,13 +1,47 @@
-# ByteLearn Frontend
+# 📘 ByteLearn Frontend
 
-This is the **frontend** of ByteLearn.  
-It shows the user interface of the app (summaries, flashcards, quizzes, and dashboard).  
+This repository contains the **frontend** of the ByteLearn demo application.  
+The complete working application is deployed here:
 
-## Current Status
-- Basic setup with `index.html` is ready.
-- More features will be added step by step.
+🔗 **Live Demo:**  
+https://bytelearn-frontend.vercel.app/
 
-## How to Run
-1. Clone this repo  
-git clone <frontend-repo-link>
-2. Open `index.html` in a web browser.
+---
+
+## ✨ Overview
+
+The frontend provides the user interface for the following modules:
+
+- **Summaries**
+- **Flashcards** (with scrolling and keyboard navigation support)
+-  AI-generated **Quizzes**
+-  AI-generated **Doubt Clearing**
+- **Dashboard**
+- **Authentication screens** (Welcome, OTP, Profile)
+
+> ⚠️ This repository contains **static frontend code only** (HTML, CSS, JavaScript).  
+> Backend services and API logic are maintained in a separate repository.
+
+---
+
+## 🛠️ Tech Stack
+
+- HTML  
+- CSS  
+- JavaScript  
+- Deployed on **Vercel**
+
+---
+
+## 🚀 Live Demo
+
+You can try the fully working ByteLearn application here:  
+https://bytelearn-frontend.vercel.app/
+
+---
+
+## ▶️ Getting Started
+
+### Clone the Repository
+```bash
+git clone https://github.com/ByteLearn-Team/bytelearn-frontend.git

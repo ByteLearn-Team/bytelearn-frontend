@@ -705,7 +705,7 @@
       </div>
       
       <div class="card">
-        <div style="opacity: 1; font-size: 13px;">Doubt Resolution</div>
+        <div style="opacity: 1; font-size: 13px;">Chapters Covered</div>
         <div style="font-weight: 700; font-size: 22px;" id="doubtRes">N/A</div>
       </div>
     </div>
@@ -931,7 +931,9 @@
         document.getElementById('studyStreak').textContent = data.summary.study_streak > 0 ? `${data.summary.study_streak} days` : 'N/A';
         document.getElementById('avgScore').textContent = hasQuizData ? `${data.summary.average_score}%` : 'N/A';
         document.getElementById('avgTime').textContent = hasQuizData ? `${data.summary.avg_quiz_time}s` : 'N/A';
-        document.getElementById('doubtRes').textContent = data.summary.doubt_resolution_rate > 0 ? `${data.summary.doubt_resolution_rate}%` : 'N/A';
+        document.getElementById('doubtRes').textContent = (typeof data.summary.chapters_practiced === 'number')
+          ? `${data.summary.chapters_practiced} / ${data.summary.total_chapters || 79}`
+          : '0 / 79';
 
         document.getElementById('quizCount').textContent = `${data.performance.chapter_quizzes_completed ?? data.performance.quizzes_completed} (${data.performance.mock_tests_completed ?? 0} mocks)`;
         document.getElementById('perfAvgScore').textContent = hasQuizData ? `${data.performance.average_score}%` : 'N/A';

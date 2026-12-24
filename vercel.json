@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    { "source": "/login", "destination": "https://bytelearn-backend.onrender.com/login" },
+    { "source": "/logout", "destination": "https://bytelearn-backend.onrender.com/logout" },
+    { "source": "/register", "destination": "https://bytelearn-backend.onrender.com/register" },
+    { "source": "/send_otp", "destination": "https://bytelearn-backend.onrender.com/send_otp" },
+    { "source": "/verify_otp", "destination": "https://bytelearn-backend.onrender.com/verify_otp" },
+    { "source": "/forgot_password", "destination": "https://bytelearn-backend.onrender.com/forgot_password" },
+    { "source": "/verify_reset_otp", "destination": "https://bytelearn-backend.onrender.com/verify_reset_otp" },
+    { "source": "/reset_password", "destination": "https://bytelearn-backend.onrender.com/reset_password" },
+    { "source": "/students", "destination": "https://bytelearn-backend.onrender.com/students" },
+    { "source": "/students/:path*", "destination": "https://bytelearn-backend.onrender.com/students/:path*" },
+    { "source": "/classes", "destination": "https://bytelearn-backend.onrender.com/classes" },
+    { "source": "/subjects", "destination": "https://bytelearn-backend.onrender.com/subjects" },
+    { "source": "/chapters", "destination": "https://bytelearn-backend.onrender.com/chapters" },
+    { "source": "/summaries", "destination": "https://bytelearn-backend.onrender.com/summaries" },
+    { "source": "/flashcards", "destination": "https://bytelearn-backend.onrender.com/flashcards" },
+    { "source": "/ask-doubt", "destination": "https://bytelearn-backend.onrender.com/ask-doubt" },
+    { "source": "/generate_quiz", "destination": "https://bytelearn-backend.onrender.com/generate_quiz" },
+    { "source": "/generate_mock_test", "destination": "https://bytelearn-backend.onrender.com/generate_mock_test" },
+    { "source": "/save_quiz_result", "destination": "https://bytelearn-backend.onrender.com/save_quiz_result" },
+    { "source": "/health", "destination": "https://bytelearn-backend.onrender.com/health" }
+  ]
+}

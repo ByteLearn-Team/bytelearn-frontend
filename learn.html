@@ -1195,15 +1195,22 @@
 #flashcards .flashcard-prompt {font-size:14px;color:#ded7ff}
 #flashcards .card-item p {margin:0.3em 0}
 </style><style>
-#flashcards .flashcard-container {height:auto;min-height:340px;display:grid;grid-template-columns:minmax(0,1fr);padding:14px 60px 32px;box-sizing:border-box}
-#flashcards .flashcard-container {perspective:1200px;overflow:clip}
-#flashcards .card-item {grid-area:1/1;left:auto!important;right:auto!important;position:relative;justify-self:center;width:72%;max-width:570px;min-height:300px;height:auto;box-sizing:border-box;transition:transform .36s ease,opacity .32s ease;backface-visibility:hidden}
-#flashcards .card-item:not(.current){position:absolute;pointer-events:none;opacity:0;transform:translateX(var(--shift)) scale(.68);z-index:1;max-height:300px;overflow:hidden}
-#flashcards .card-item.preview{opacity:.48;transform:translateX(var(--shift)) scale(.79);z-index:2;background-color:#32395e}
+#flashcards .flashcard-container {position:relative;height:auto;min-height:360px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:18px 72px 32px;box-sizing:border-box;perspective:1200px;overflow:hidden;margin:0 auto;width:100%}
+#flashcards .card-item {grid-area:1/1;left:auto!important;right:auto!important;margin:0 auto!important;position:relative;justify-self:center;align-self:center;width:100%;max-width:560px;min-height:300px;height:auto;box-sizing:border-box;transition:transform .36s ease,opacity .32s ease;backface-visibility:hidden}
+#flashcards .card-item:not(.current){position:absolute;top:50%;left:50%!important;margin:0!important;pointer-events:none;opacity:0;transform:translate(calc(-50% + var(--shift)), -50%) scale(.68);z-index:1;max-height:300px;overflow:hidden}
+#flashcards .card-item.preview{opacity:.42;transform:translate(calc(-50% + var(--shift)), -50%) scale(.78);z-index:2;background-color:#32395e}
 #flashcards .card-item.preview .flashcard-prompt{visibility:hidden}
-#flashcards .card-item.current{transform:translateX(0) scale(1);z-index:5}
-@media(prefers-reduced-motion:reduce){#flashcards .card-item{transition:none}}
-#flashcards .card-item.current {position:relative;left:auto;transform:none;justify-self:center;box-sizing:border-box;width:72%;max-width:570px;height:auto;min-height:300px;overflow:visible;padding:clamp(18px,3vw,36px);background-color:#27365b}
+#flashcards .card-item.current{position:relative;left:auto!important;right:auto!important;top:auto!important;margin:0 auto!important;transform:none;justify-self:center;align-self:center;z-index:5;box-sizing:border-box;width:100%;max-width:560px;height:auto;min-height:300px;overflow:visible;padding:clamp(22px,3vw,38px);background-color:#27365b}
+#flashcards .nav-arrow {z-index:12;top:50%;transform:translateY(-50%)}
+#flashcards .nav-arrow.left {left:16px}
+#flashcards .nav-arrow.right {right:16px}
+#rag-chat-history .chat-msg {text-align:left;line-height:1.65;padding:12px 15px;border-radius:12px;margin-bottom:10px;overflow-wrap:anywhere}
+#rag-chat-history .chat-msg.user {background:rgba(59,130,246,0.16);border:1px solid rgba(147,197,253,0.25)}
+#rag-chat-history .chat-msg.tutor {background:rgba(15,23,42,0.52);border:1px solid rgba(255,255,255,0.12)}
+#rag-chat-history .chat-src {display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;font-size:12px;color:#cbd5e1;background:rgba(255,255,255,0.08)}
+.btn-spinner {display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:byt-spin .75s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes byt-spin {to{transform:rotate(360deg)}}
+button:disabled {opacity:.72;cursor:not-allowed}
 #flashcards .flashcard-content {overflow:visible;hyphens:none;word-spacing:normal;text-align:left;text-align-last:auto}
 #flashcards .flashcard-content p {text-align:left!important;line-height:1.65;font-weight:500}
 #flashcards .flashcard-title p {margin:0}
@@ -1710,11 +1717,14 @@
           isFirstDoubt = false;
         }
 
-        ragChatHistory.innerHTML += `<div style="text-align:left;"><span style="font-weight:700;color:#a5d8ff;">You:</span> <span style="color:#fff;">${escapeText(question)}</span></div>`;
+        ragChatHistory.innerHTML += `<div class="chat-msg user"><strong style="color:#93c5fd;">You</strong><div style="color:#fff;margin-top:4px;">${escapeText(question)}</div></div>`;
         ragChatInput.value = '';
         ragChatInput.disabled = true;
+        const askBtn = ragChatForm.querySelector('button[type="submit"]');
+        const prevAskHtml = askBtn ? askBtn.innerHTML : '';
+        if (askBtn) { askBtn.disabled = true; askBtn.innerHTML = '<span class="btn-spinner"></span>Thinking…'; }
         const loadingId = 'rag-loading-' + Date.now();
-        ragChatHistory.innerHTML += `<div id="${loadingId}" style="color:#aaa;text-align:left;">Checking NCERT…</div>`;
+        ragChatHistory.innerHTML += `<div id="${loadingId}" class="chat-msg tutor" style="color:#cbd5e1;"><span class="btn-spinner"></span>Searching NCERT & preparing explanation…</div>`;
         ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
 
         try {
@@ -1736,18 +1746,21 @@
           
           if (backendRes.ok && backendData && backendData.answer) {
             document.getElementById(loadingId)?.remove();
-            ragChatHistory.innerHTML += `<div style="text-align:left;"><span style="font-weight:700;color:#ffe066;">${escapeText(backendData.mode)}</span><br><span style="color:var(--muted);">${escapeText(backendData.answer).replaceAll('\n','<br>')}</span><br><small>${escapeText(backendData.reference || '')} ${backendData.sources.map(r => escapeText(r.chapter || '')+' p. '+Number(r.page)).join(' ')}</small></div>`;
+            const srcText = (backendData.sources || []).map(r => escapeText(r.chapter || '') + ' · p. ' + Number(r.page)).join('  •  ');
+            ragChatHistory.innerHTML += `<div class="chat-msg tutor"><strong style="color:#ffe066;">${escapeText(backendData.mode)}</strong><div style="color:#e2e8f0;margin-top:6px;">${escapeText(backendData.answer).replaceAll('\n','<br>')}</div>${srcText ? `<div class="chat-src">📖 ${srcText}</div>` : ''}</div>`;
             ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
             ragChatInput.disabled = false;
+            if (askBtn) { askBtn.disabled = false; askBtn.innerHTML = prevAskHtml; }
             ragChatInput.focus();
           } else {
             throw new Error(backendData.error || 'Failed to get answer');
           }
         } catch (err) {
           document.getElementById(loadingId)?.remove();
-          ragChatHistory.innerHTML += `<div style="color:#f55;text-align:left;">Error: Could not get answer. ${escapeText(err.message)}</div>`;
+          ragChatHistory.innerHTML += `<div class="chat-msg tutor" style="color:#fca5a5;">Error: Could not get answer. ${escapeText(err.message)}</div>`;
           ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
           ragChatInput.disabled = false;
+          if (askBtn) { askBtn.disabled = false; askBtn.innerHTML = prevAskHtml; }
           ragChatInput.focus();
         }
       });
@@ -1806,7 +1819,7 @@
         }
 
         generateQuizBtn.disabled = true;
-        generateQuizBtn.textContent = '⏳ Generating with AI...';
+        generateQuizBtn.innerHTML = '<span class="btn-spinner"></span>Generating NEET Quiz…';
 
         try {
           const response = await api('/generate_quiz', {
@@ -1985,7 +1998,14 @@
 
         const totalTime = Math.floor((Date.now() - quizStartTime) / 1000);
         let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+        let marksObtained = 0;
+        let maxMarks = 4 * quizData.length;
         let percentage = 0;
+
+        submitQuizBtn.disabled = true;
+        submitQuizBtn.innerHTML = '<span class="btn-spinner"></span>Grading…';
 
         const studentId = localStorage.getItem('currentUserId');
         const chapterId = localStorage.getItem('selectedChapterId');
@@ -2013,9 +2033,11 @@
                   }
                 });
               }
-              correctCount = typeof graded.correct_count === 'number'
-                ? graded.correct_count
-                : quizData.filter((q, idx) => userAnswers[idx] === q.correct_answer).length;
+              correctCount = typeof graded.correct_count === 'number' ? graded.correct_count : 0;
+              wrongCount = typeof graded.wrong_count === 'number' ? graded.wrong_count : 0;
+              unansweredCount = typeof graded.unanswered_count === 'number' ? graded.unanswered_count : 0;
+              marksObtained = typeof graded.marks_obtained === 'number' ? graded.marks_obtained : (4 * correctCount - wrongCount);
+              maxMarks = typeof graded.max_marks === 'number' ? graded.max_marks : (4 * quizData.length);
               percentage = typeof graded.score === 'number'
                 ? Math.round(graded.score)
                 : Math.round((correctCount / quizData.length) * 100);
@@ -2026,21 +2048,28 @@
             console.error('Error saving quiz result:', error);
           }
         }
+        submitQuizBtn.disabled = false;
+        submitQuizBtn.textContent = 'Submit Quiz';
 
         quizNav.style.display = 'none';
 
         quizContent.innerHTML = `
           <div class="quiz-result-card">
             <h2 style="margin-top:0;">🎉 Quiz Complete!</h2>
-            <div class="quiz-result-score">${percentage}%</div>
+            <div class="quiz-result-score">${marksObtained} / ${maxMarks}</div>
+            <div style="opacity:.82;font-size:14px;margin-bottom:14px;">NEET Scoring (+4 correct, −1 wrong, 0 skipped) · Accuracy: ${percentage}%</div>
             <div class="quiz-result-details">
               <div class="quiz-result-detail">
-                <div class="quiz-result-detail-value" style="color:#22c55e;">${correctCount}</div>
+                <div class="quiz-result-detail-value" style="color:#22c55e;">+${correctCount * 4} (${correctCount})</div>
                 <div class="quiz-result-detail-label">Correct</div>
               </div>
               <div class="quiz-result-detail">
-                <div class="quiz-result-detail-value" style="color:#ef4444;">${quizData.length - correctCount}</div>
-                <div class="quiz-result-detail-label">Incorrect</div>
+                <div class="quiz-result-detail-value" style="color:#ef4444;">−${wrongCount} (${wrongCount})</div>
+                <div class="quiz-result-detail-label">Wrong</div>
+              </div>
+              <div class="quiz-result-detail">
+                <div class="quiz-result-detail-value" style="color:#94a3b8;">${unansweredCount}</div>
+                <div class="quiz-result-detail-label">Skipped</div>
               </div>
               <div class="quiz-result-detail">
                 <div class="quiz-result-detail-value" style="color:#fbbf24;">${formatTime(totalTime)}</div>

@@ -919,7 +919,7 @@
         document.getElementById('avgTime').textContent = hasQuizData ? `${data.summary.avg_quiz_time}s` : 'N/A';
         document.getElementById('doubtRes').textContent = data.summary.doubt_resolution_rate > 0 ? `${data.summary.doubt_resolution_rate}%` : 'N/A';
 
-        document.getElementById('quizCount').textContent = data.performance.quizzes_completed;
+        document.getElementById('quizCount').textContent = `${data.performance.chapter_quizzes_completed ?? data.performance.quizzes_completed} (${data.performance.mock_tests_completed ?? 0} mocks)`;
         document.getElementById('perfAvgScore').textContent = hasQuizData ? `${data.performance.average_score}%` : 'N/A';
         document.getElementById('bestScore').textContent = hasQuizData ? `${data.performance.best_score}%` : 'N/A';
         document.getElementById('perfAvgTime').textContent = hasQuizData ? `${data.performance.avg_time_per_quiz}s` : 'N/A';
@@ -1057,9 +1057,26 @@
         }
       }
       
-      list.innerHTML = (!activities || activities.length === 0)
-        ? '<div class="li"><div style="opacity:0.7;">No recent activity.</div></div>'
-        : activities.map(a => `<div class="li row" style="justify-content: space-between;"><div><div style="font-weight: 600;">${a.activity}</div><div style="opacity: 1; font-size: 12px;">${formatDate(a.date)}</div></div><div style="text-align: right;">${a.score !== null ? `<div>Score: ${a.score}</div>` : '<div></div>'}<div style="opacity: 1; font-size: 12px;">${a.time ? `Time: ${a.time}` : ''}</div></div></div>`).join('');
+      const renderItem = (a) => {
+        const badge = a.type === 'mock'
+          ? '<span style="display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(168,85,247,0.22);color:#e9d5ff;border:1px solid rgba(192,132,252,0.4);">MOCK TEST</span>'
+          : '<span style="display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(59,130,246,0.2);color:#bfdbfe;border:1px solid rgba(147,197,253,0.4);">QUIZ</span>';
+        return `<div class="li row" style="justify-content: space-between;"><div><div style="font-weight: 600;">${badge}${escapeText(a.activity)}</div><div style="opacity: .85; font-size: 12px; margin-top: 3px;">${formatDate(a.date)}</div></div><div style="text-align: right;">${a.score !== null && a.score !== undefined ? `<div>Score: ${a.score}%</div>` : '<div></div>'}<div style="opacity: .85; font-size: 12px;">${a.time ? `Time: ${a.time}` : ''}</div></div></div>`;
+      };
+      if (!activities || activities.length === 0) {
+        list.innerHTML = '<div class="li"><div style="opacity:0.7;">No recent activity.</div></div>';
+      } else {
+        const mocks = activities.filter(a => a.type === 'mock');
+        const quizzes = activities.filter(a => a.type !== 'mock');
+        let htmlOut = '';
+        if (mocks.length) {
+          htmlOut += '<div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d8b4fe;margin:4px 0 6px;">Mock Tests</div>' + mocks.map(renderItem).join('');
+        }
+        if (quizzes.length) {
+          htmlOut += '<div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#93c5fd;margin:14px 0 6px;">Chapter Quizzes</div>' + quizzes.map(renderItem).join('');
+        }
+        list.innerHTML = htmlOut;
+      }
     }
 
     const pills = document.querySelectorAll('.pill[data-tab]');

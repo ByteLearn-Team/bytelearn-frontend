@@ -788,6 +788,11 @@
     }
   </style>
   <script src="api-config.js"></script>
+  <style>
+    .btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:byt-spin .75s linear infinite;vertical-align:-2px;margin-right:7px}
+    @keyframes byt-spin{to{transform:rotate(360deg)}}
+    button:disabled{opacity:.72;cursor:not-allowed}
+  </style>
 </head>
 
 <body>
@@ -1085,7 +1090,7 @@
       currentTestType = classType;
       const btn = classType === 'class11' ? generateClass11Btn : generateClass12Btn;
       btn.disabled = true;
-      btn.textContent = '⏳ Generating Mock Test...';
+      btn.innerHTML = '<span class="btn-spinner"></span>Generating NEET Mock Test…';
 
       try {
         const chaptersResponse = await api('/chapters');
@@ -1297,8 +1302,14 @@
 
         const totalTime = Math.floor((Date.now() - quizStartTime) / 1000);
         let correctCount = 0;
+        let wrongCount = 0;
+        let marksObtained = 0;
+        let maxMarks = 4 * quizData.length;
         let chapterWiseScore = {};
         let percentage = 0;
+
+        submitQuizBtn.disabled = true;
+        submitQuizBtn.innerHTML = '<span class="btn-spinner"></span>Grading Mock Test…';
 
         // Server-authoritative grading: save answers first to receive correct keys & explanations.
         const studentId = localStorage.getItem('currentUserId');
@@ -1328,16 +1339,24 @@
             }
             percentage = typeof graded.score === 'number' ? Math.round(graded.score) : 0;
             correctCount = typeof graded.correct_count === 'number' ? graded.correct_count : 0;
+            wrongCount = typeof graded.wrong_count === 'number' ? graded.wrong_count : 0;
+            marksObtained = typeof graded.marks_obtained === 'number' ? graded.marks_obtained : (4 * correctCount - wrongCount);
+            maxMarks = typeof graded.max_marks === 'number' ? graded.max_marks : (4 * quizData.length);
             console.log('✅ Quiz saved to database:', graded);
           } catch (err) {
             showAlert('Your score could not be saved.', 'Save failed');
           }
         }
+        submitQuizBtn.disabled = false;
+        submitQuizBtn.textContent = 'Submit Test';
 
         let recomputedCorrect = 0;
+        let recomputedWrong = 0;
         quizData.forEach((q, idx) => {
+          const isAnswered = userAnswers[idx] !== null && userAnswers[idx] !== undefined;
           const isCorrect = q.correct_answer !== null && userAnswers[idx] === q.correct_answer;
           if (isCorrect) recomputedCorrect++;
+          else if (isAnswered) recomputedWrong++;
 
           const chapterName = q.chapter_name || 'Mixed';
           if (!chapterWiseScore[chapterName]) {
@@ -1347,14 +1366,19 @@
           if (isCorrect) chapterWiseScore[chapterName].correct++;
         });
         if (!correctCount && recomputedCorrect) correctCount = recomputedCorrect;
+        if (!wrongCount && recomputedWrong) wrongCount = recomputedWrong;
+        if (!marksObtained && (correctCount || wrongCount)) marksObtained = 4 * correctCount - wrongCount;
         if (!percentage && quizData.length) percentage = Math.round((correctCount / quizData.length) * 100);
 
-        // Store result
+        // Store result (with official NEET +4 / -1 / 0 marks)
         const result = {
           id: Date.now(),
           date: new Date().toISOString(),
           testType: currentTestType,
           score: percentage,
+          marksObtained: marksObtained,
+          maxMarks: maxMarks,
+          wrongCount: wrongCount,
           correctCount: correctCount,
           totalQuestions: quizData.length,
           timeTaken: totalTime,
@@ -1545,7 +1569,8 @@
         <div class="quiz-result-card">
           <h2 style="margin-top:0;">🎉 Mock Test Complete!</h2>
           <div style="font-size: 18px; color: ${performanceColor}; margin-bottom: 12px;">${performanceLevel}</div>
-          <div class="quiz-result-score">${result.score}%</div>
+          <div class="quiz-result-score">${typeof result.marksObtained === 'number' ? `${result.marksObtained} / ${result.maxMarks || result.totalQuestions * 4}` : `${result.score}%`}</div>
+          <div style="opacity:.82;font-size:14px;margin-bottom:10px;">NEET Marking: +4 correct, −1 wrong, 0 skipped · Accuracy: ${result.score}%</div>
           
           <div class="quiz-result-details">
             <div class="quiz-result-detail">

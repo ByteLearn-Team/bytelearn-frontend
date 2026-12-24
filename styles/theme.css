@@ -6,33 +6,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #11151C;
-  --surface: #1B212C;
-  --card: #161B24;
-  --elevated: #202736;
+  --bg: #11151D;
+  --surface: #1B2230;
+  --card: #171D29;
+  --elevated: #232C3F;
 
-  --ink: #E6E9F0;
-  --ink-soft: #C3CAD6;
-  --muted: #8E98A8;
+  --ink: #F2F4F8;
+  --ink-soft: #D3DAE6;
+  --muted: #9BA6B8;
 
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
 
-  /* Soft, human pastel accents: muted pastel neon-green + warm brownish sand */
-  --lime-pastel: #B2D874;
-  --lime-band: #A6C86D;
-  --lime-soft: rgba(178, 216, 116, 0.14);
-  --lime-border: rgba(178, 216, 116, 0.34);
-  --accent: #6F86D6;         /* muted periwinkle */
-  --accent-hover: #5D74C7;
-  --accent-soft: #26314A;
-  --accent-text: #D0DAFA;
-  --sand: #CFC09B;           /* soft muted warm brownish sand */
-  --sand-soft: rgba(207, 192, 155, 0.14);
-  --rose-soft: rgba(229, 134, 134, 0.14);
-  --rose: #E5A0A0;
-  --sage-soft: rgba(143, 191, 168, 0.16);
-  --sage: #A8CFBC;
+  /* Alive, balanced editorial accents — high contrast & readable text */
+  --lime-pastel: #B6E645;
+  --lime-band: #B6E645;
+  --lime-soft: rgba(182, 230, 69, 0.18);
+  --lime-border: rgba(182, 230, 69, 0.48);
+  --accent: #4F7BFF;
+  --accent-hover: #3D6BFF;
+  --accent-soft: #223561;
+  --accent-text: #DCE6FF;
+  --sand: #E5C98B;
+  --sand-soft: rgba(229, 201, 139, 0.18);
+  --rose-soft: rgba(242, 100, 100, 0.18);
+  --rose: #F7B0B0;
+  --sage-soft: rgba(80, 200, 130, 0.18);
+  --sage: #A3ECC2;
 
   --glass: #161B24;
   --border: rgba(255, 255, 255, 0.09);
@@ -239,9 +239,10 @@ button:disabled {
 .pill.active,
 .tab.active,
 .tab-btn.active {
-  background: var(--lime-soft) !important;
-  color: var(--lime-pastel) !important;
-  border: 1px solid var(--lime-border) !important;
+  background: var(--lime-pastel) !important;
+  color: #11160A !important;
+  border: 1px solid var(--lime-pastel) !important;
+  font-weight: 700 !important;
 }
 
 /* Inputs & Selects */
@@ -497,14 +498,14 @@ textarea::placeholder {
 }
 .editorial-marquee {
   background: var(--lime-band) !important;
-  color: #141911 !important;
-  border: 1px solid rgba(178, 216, 116, 0.45) !important;
+  color: #11160A !important;
+  border: 1px solid rgba(182, 230, 69, 0.65) !important;
   border-radius: 10px !important;
-  padding: 10px 0;
+  padding: 11px 0;
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

@@ -449,7 +449,7 @@
       <div class="subsection">
         <h3 class="subsection-title"><span class="subsection-title-numbered">1.</span> Information Collected</h3>
         <ul>
-          <li><strong>Account Data:</strong> Name, email, encrypted password.</li>
+          <li><strong>Account Data:</strong> Name, email, securely hashed password (bcrypt).</li>
           <li><strong>Verification Data:</strong> OTP sent to registered email.</li>
           <li><strong>Usage Data:</strong> Quiz scores, time taken, doubts asked.</li>
           <li><strong>Technical Data:</strong> Browser type, cookies, IP address (for basic analytics).</li>
@@ -469,7 +469,7 @@
       <div class="subsection">
         <h3 class="subsection-title"><span class="subsection-title-numbered">3.</span> Data Protection</h3>
         <ul>
-          <li>Passwords are stored in encrypted form.</li>
+          <li>Passwords are stored as salted bcrypt hashes, never in plain text.</li>
           <li>Data is kept in a secure cloud database.</li>
           <li>Since this is a minor project, security measures are implemented at a basic level, but not commercial-grade.</li>
         </ul>
@@ -479,7 +479,8 @@
         <h3 class="subsection-title"><span class="subsection-title-numbered">4.</span> Sharing of Data</h3>
         <ul>
           <li>Data is <strong>not sold or rented</strong> to third parties.</li>
-          <li>Limited sharing may occur with service providers (e.g., hosting, AI models).</li>
+          <li>For AI doubt clearing and quiz generation, your question and selected NCERT textbook excerpts may be sent to Groq's API solely to generate educational responses. Account credentials are never sent to AI providers.</li>
+          <li>Limited sharing may occur with infrastructure providers (hosting, email delivery, and database services).</li>
           <li>Data may be disclosed if required by law.</li>
         </ul>
       </div>

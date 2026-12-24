@@ -566,7 +566,10 @@
       classes.forEach(classItem => {
         const classDiv = document.createElement('div');
         classDiv.className = 'item';
-        classDiv.innerHTML = `<a href="#">${classItem.class_name}</a>`;
+        const classLink = document.createElement('a');
+        classLink.href = '#';
+        classLink.textContent = classItem.class_name;
+        classDiv.appendChild(classLink);
         
         classDiv.querySelector('a').addEventListener('click', (event) => {
           event.preventDefault();
@@ -619,7 +622,10 @@
       filteredSubjects.forEach(subject => {
         const subjectDiv = document.createElement('div');
         subjectDiv.className = 'item';
-        subjectDiv.innerHTML = `<a href="#">${subject.subject_name}</a>`;
+        const subjectLink = document.createElement('a');
+        subjectLink.href = '#';
+        subjectLink.textContent = subject.subject_name;
+        subjectDiv.appendChild(subjectLink);
         
         subjectDiv.querySelector('a').addEventListener('click', (event) => {
           event.preventDefault();
@@ -660,7 +666,10 @@
       filteredChapters.forEach(chapter => {
         const chapterDiv = document.createElement('div');
         chapterDiv.className = 'item';
-        chapterDiv.innerHTML = `<a href="#">${chapter.chapter_name}</a>`;
+        const chapterLink = document.createElement('a');
+        chapterLink.href = '#';
+        chapterLink.textContent = chapter.chapter_name;
+        chapterDiv.appendChild(chapterLink);
         
         chapterDiv.querySelector('a').addEventListener('click', (event) => {
           event.preventDefault();

@@ -1126,8 +1126,8 @@
           quizData = data.quiz.map(q => ({
             question: q.question,
             options: q.options,
-            correct_answer: q.correct_answer.charCodeAt(0) - 65,
-            explanation: q.explanation,
+            correct_answer: typeof q.correct_answer === 'string' ? q.correct_answer.charCodeAt(0) - 65 : null,
+            explanation: q.explanation || '',
             chapter_name: q.chapter_name || 'Mixed'
           }));
 
@@ -1298,26 +1298,57 @@
         const totalTime = Math.floor((Date.now() - quizStartTime) / 1000);
         let correctCount = 0;
         let chapterWiseScore = {};
+        let percentage = 0;
 
-        quizData.forEach((q, idx) => {
-          const isCorrect = userAnswers[idx] === q.correct_answer;
-          if (isCorrect) {
-            correctCount++;
+        // Server-authoritative grading: save answers first to receive correct keys & explanations.
+        const studentId = localStorage.getItem('currentUserId');
+        if (studentId) {
+          const payload = {
+            ticket: quizTicket,
+            student_id: Number.isFinite(Number(studentId)) ? parseInt(studentId) : studentId,
+            chapter_id: null,
+            user_answers: userAnswers,
+            total_time_seconds: Math.floor(totalTime)
+          };
+          try {
+            const saveRes = await api('/save_quiz_result', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!saveRes.ok) throw new Error('Save failed');
+            const graded = await saveRes.json();
+            if (Array.isArray(graded.results)) {
+              graded.results.forEach((r, idx) => {
+                if (quizData[idx]) {
+                  quizData[idx].correct_answer = typeof r.correct_answer === 'string' ? r.correct_answer.charCodeAt(0) - 65 : null;
+                  quizData[idx].explanation = r.explanation || '';
+                }
+              });
+            }
+            percentage = typeof graded.score === 'number' ? Math.round(graded.score) : 0;
+            correctCount = typeof graded.correct_count === 'number' ? graded.correct_count : 0;
+            console.log('✅ Quiz saved to database:', graded);
+          } catch (err) {
+            showAlert('Your score could not be saved.', 'Save failed');
           }
-          
-          // Track chapter-wise performance
+        }
+
+        let recomputedCorrect = 0;
+        quizData.forEach((q, idx) => {
+          const isCorrect = q.correct_answer !== null && userAnswers[idx] === q.correct_answer;
+          if (isCorrect) recomputedCorrect++;
+
           const chapterName = q.chapter_name || 'Mixed';
           if (!chapterWiseScore[chapterName]) {
             chapterWiseScore[chapterName] = { correct: 0, total: 0 };
           }
           chapterWiseScore[chapterName].total++;
-          if (isCorrect) {
-            chapterWiseScore[chapterName].correct++;
-          }
+          if (isCorrect) chapterWiseScore[chapterName].correct++;
         });
+        if (!correctCount && recomputedCorrect) correctCount = recomputedCorrect;
+        if (!percentage && quizData.length) percentage = Math.round((correctCount / quizData.length) * 100);
 
-        const percentage = Math.round((correctCount / quizData.length) * 100);
-        
         // Store result
         const result = {
           id: Date.now(),
@@ -1333,34 +1364,13 @@
             question: quizData[idx].question,
             userAnswer: ans,
             correctAnswer: quizData[idx].correct_answer,
-            isCorrect: ans === quizData[idx].correct_answer,
+            isCorrect: quizData[idx].correct_answer !== null && ans === quizData[idx].correct_answer,
             chapter: quizData[idx].chapter_name
           }))
         };
 
         mockTestResults.unshift(result);
         localStorage.setItem('mockTestResults:' + localStorage.getItem('currentUserId'), JSON.stringify(mockTestResults));
-
-        // Save to database
-        const studentId = localStorage.getItem('currentUserId');
-        if (studentId) {
-          const payload = {
-            ticket: quizTicket,
-            student_id: Number.isFinite(Number(studentId)) ? parseInt(studentId) : studentId,
-            chapter_id: null, // or real chapter id if available
-            user_answers: userAnswers, // keep as ints (0-based)
-            total_time_seconds: Math.floor(totalTime)
-          };
-
-          api('/save_quiz_result', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          })
-          .then(res => { if (!res.ok) throw new Error('Save failed'); return res.json(); })
-          .then(data => console.log('✅ Quiz saved to database:', data))
-          .catch(() => showAlert('Your score could not be saved.', 'Save failed'));
-        }
 
         // Show results page
         currentViewMode = 'summary';

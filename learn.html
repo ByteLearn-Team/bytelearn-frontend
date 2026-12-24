@@ -1171,6 +1171,10 @@
     #summary .summary-text h3 {margin:1.4em 0 .2em;color:#d8caff;font-size:1.05rem}
     #summary .summary-text a {font-size:.87rem;color:#b9ddff}
     #summary .summary-text summary {cursor:pointer}
+    #summary .ncert-pdf-footer {margin-top:24px;padding:12px 16px;border-radius:12px;border:1px solid rgba(185,221,255,0.22);background:rgba(15,23,42,0.45);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    #summary .ncert-pdf-footer span {font-size:.9rem;color:#cbd5e1}
+    #summary .ncert-pdf-link {display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:600;color:#dbeafe;background:rgba(59,130,246,0.22);border:1px solid rgba(147,197,253,0.4);text-decoration:none;transition:background .2s ease,border-color .2s ease}
+    #summary .ncert-pdf-link:hover {background:rgba(59,130,246,0.36);border-color:rgba(191,219,254,0.7);text-decoration:none}
     #summary .katex {font-size:1.07em}
     </style><style>
 #summary .summary-text {width:100%;max-width:100%;box-sizing:border-box;margin:16px auto;font-size:17px;line-height:1.75;letter-spacing:normal}
@@ -1446,7 +1450,11 @@
         const filtered = summaries.filter((s) => s.chapter_id === chapterId);
         if (filtered.length > 0) {
           grid.innerHTML = "";
+          let pdfUrl = "";
           filtered.forEach((summary) => {
+            if (!pdfUrl && typeof summary.pdf_url === "string" && summary.pdf_url.startsWith("https://ncert.nic.in/textbook/pdf/")) {
+              pdfUrl = summary.pdf_url;
+            }
             const formattedHtml = studyMarkup(summary.summary_data);
             const section = document.createElement(summary.original ? 'details' : 'article');
             section.className = 'summary-text';
@@ -1463,6 +1471,22 @@
             }
             grid.appendChild(section);
           });
+          if (pdfUrl) {
+            const chapterTitle = localStorage.getItem("selectedChapterName") || "this chapter";
+            const footer = document.createElement("div");
+            footer.className = "ncert-pdf-footer";
+            const label = document.createElement("span");
+            label.textContent = "Official source: Read " + chapterTitle + " directly from the NCERT textbook.";
+            const link = document.createElement("a");
+            link.className = "ncert-pdf-link";
+            link.href = pdfUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Open NCERT Chapter PDF ↗";
+            footer.appendChild(label);
+            footer.appendChild(link);
+            grid.appendChild(footer);
+          }
         } else {
           grid.innerHTML = '<div class="error-message">No summaries found for this chapter.</div>';
         }
@@ -1808,8 +1832,8 @@
           quizData = data.quiz.map(q => ({
               question: q.question,
               options: q.options,
-              correct_answer: q.correct_answer.charCodeAt(0) - 65,
-              explanation: q.explanation
+              correct_answer: typeof q.correct_answer === 'string' ? q.correct_answer.charCodeAt(0) - 65 : null,
+              explanation: q.explanation || ''
             }));
 
             userAnswers = new Array(quizData.length).fill(null);
@@ -1961,24 +1985,11 @@
 
         const totalTime = Math.floor((Date.now() - quizStartTime) / 1000);
         let correctCount = 0;
+        let percentage = 0;
 
-        quizData.forEach((q, idx) => {
-          if (userAnswers[idx] === q.correct_answer) {
-            correctCount++;
-          }
-        });
-
-        const percentage = Math.round((correctCount / quizData.length) * 100);
-
-        async function saveQuizResult() {
-          const studentId = localStorage.getItem('currentUserId');
-          const chapterId = localStorage.getItem('selectedChapterId');
-
-          if (!studentId || !chapterId) {
-            console.error("Cannot save quiz result: studentId or chapterId is missing");
-            return;
-          }
-
+        const studentId = localStorage.getItem('currentUserId');
+        const chapterId = localStorage.getItem('selectedChapterId');
+        if (studentId && chapterId) {
           const payload = {
             ticket: quizTicket,
             student_id: parseInt(studentId),
@@ -1986,16 +1997,28 @@
             user_answers: userAnswers,
             total_time_seconds: totalTime
           };
-
           try {
             const response = await api('/save_quiz_result', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-
             if (response.ok) {
-              console.log('Quiz result saved successfully');
+              const graded = await response.json();
+              if (Array.isArray(graded.results)) {
+                graded.results.forEach((r, idx) => {
+                  if (quizData[idx]) {
+                    quizData[idx].correct_answer = typeof r.correct_answer === 'string' ? r.correct_answer.charCodeAt(0) - 65 : null;
+                    quizData[idx].explanation = r.explanation || '';
+                  }
+                });
+              }
+              correctCount = typeof graded.correct_count === 'number'
+                ? graded.correct_count
+                : quizData.filter((q, idx) => userAnswers[idx] === q.correct_answer).length;
+              percentage = typeof graded.score === 'number'
+                ? Math.round(graded.score)
+                : Math.round((correctCount / quizData.length) * 100);
             } else {
               console.error('Failed to save quiz result');
             }
@@ -2003,8 +2026,6 @@
             console.error('Error saving quiz result:', error);
           }
         }
-
-        saveQuizResult();
 
         quizNav.style.display = 'none';
 

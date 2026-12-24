@@ -630,6 +630,8 @@ h1.heading .gradient-text,
 
 /* Bring matching lime-green & cobalt-blue cohesion to "Why Choose BytLearn?" */
 #why-choose h2 .gradient-text {
+  display: inline !important;
+  margin-top: 0 !important;
   background: linear-gradient(90deg, #67E8F9 0%, #60A5FA 55%, #818CF8 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;

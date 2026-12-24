@@ -1878,9 +1878,36 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Load initial data
-    loadTestHistory();
-    loadLatestResult();
+    async function fetchMockHistoryFromServer() {
+      const studentId = localStorage.getItem('currentUserId');
+      if (!studentId) {
+        loadTestHistory();
+        loadLatestResult();
+        return;
+      }
+      const historyContent = document.getElementById('historyContent');
+      const resultsContent = document.getElementById('resultsContent');
+      const waitHtml = '<div class="empty-state"><p><span class="btn-spinner"></span>Loading your mock test history…</p></div>';
+      if (historyContent) historyContent.innerHTML = waitHtml;
+      if (resultsContent) resultsContent.innerHTML = waitHtml;
+      try {
+        const res = await api(`/students/${studentId}/mock_history`);
+        if (res.ok) {
+          const serverHistory = await res.json();
+          if (Array.isArray(serverHistory)) {
+            mockTestResults = serverHistory;
+            localStorage.setItem('mockTestResults:' + studentId, JSON.stringify(mockTestResults));
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load mock history from server, using cached copy:', e);
+      }
+      loadTestHistory();
+      loadLatestResult();
+    }
+
+    // Load initial data from PostgreSQL
+    fetchMockHistoryFromServer();
   </script>
 </body>
 </html>

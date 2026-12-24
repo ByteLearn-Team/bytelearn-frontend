@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="/favicon.png" type="image/png" /> <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-  <link rel="manifest" href="/manifest.json">
   <meta charset="utf-8" />
   <title>BytLearn – OTP Verification</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -298,10 +296,10 @@
       }
     }
   </style>
+  <script src="api-config.js"></script>
 </head>
 
 <body>
-
   <!-- Animated background scene -->
   <div class="scene">
     <div class="blob a"></div>
@@ -379,7 +377,7 @@
       
       try {
         // Send verification request to backend API
-        const response = await fetch('https://bytelearn-backend.onrender.com/verify_otp', {
+        const response = await api('/verify_otp', {
           method: 'POST',
           headers: { 
             'Content-Type': 'application/json'
@@ -411,7 +409,7 @@
     // Handle OTP resend request
     document.getElementById('resendBtn').onclick = async function() {
       try {
-        const response = await fetch('https://bytelearn-backend.onrender.com/send_otp', {
+        const response = await api('/send_otp', {
           method: 'POST',
           headers: { 
             'Content-Type': 'application/json'

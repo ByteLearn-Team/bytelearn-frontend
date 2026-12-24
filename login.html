@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><link rel="icon" href="/favicon.png" type="image/png" /> <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-  <link rel="manifest" href="/manifest.json">
+<head>
   <meta charset="utf-8" />
   <title>BytLearn – Login</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -455,10 +454,10 @@
       }
     }
   </style>
+  <script src="api-config.js"></script>
 </head>
 
 <body>
-
   <div class="scene">
     <div class="blob a"></div>
     <div class="blob b"></div>
@@ -791,7 +790,7 @@
       }
 
       try {
-        var res = await fetch('https://bytelearn-backend.onrender.com/forgot_password', {
+        var res = await api('/forgot_password', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email })
@@ -827,7 +826,7 @@
       }
 
       try {
-        var res = await fetch('https://bytelearn-backend.onrender.com/verify_reset_otp', {
+        var res = await api('/verify_reset_otp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ 
@@ -858,7 +857,7 @@
       e.preventDefault();
       
       try {
-        var res = await fetch('https://bytelearn-backend.onrender.com/forgot_password', {
+        var res = await api('/forgot_password', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: currentResetEmail })
@@ -897,7 +896,7 @@
       }
 
       try {
-        var res = await fetch('https://bytelearn-backend.onrender.com/reset_password', {
+        var res = await api('/reset_password', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ 
@@ -943,7 +942,7 @@
       }
 
       try {
-        var res = await fetch('https://bytelearn-backend.onrender.com/register', {
+        var res = await api('/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -980,7 +979,7 @@
       var password = document.getElementById('loginPassword').value;
 
       try {
-        var res = await fetch('https://bytelearn-backend.onrender.com/login', {
+        var res = await api('/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ 

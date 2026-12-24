@@ -1,45 +1,39 @@
-// Centralized API config for BytLearn frontend
-// Edit this file to change the backend URL for all pages
-window.BYTLEARN_API_URL = window.BYTLEARN_API_URL || 'https://bytelearn-backend.onrender.com';
-
-// Convenience wrapper around fetch to make calls easier: byFetch('/path', options)
-window.byFetch = async function(path, options = {}) {
-  const base = (window.BYTLEARN_API_URL || '');
-  const url = /^https?:\/\//i.test(path) ? path : base + path;
-  
-  console.log(`🔄 Calling API: ${url}`);
-  
-  try {
-    const response = await fetch(url, {
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-      }
-    });
-
-    // Handle Render sleeping server (503 response)
-    if (!response.ok && response.status === 503) {
-      console.log('⚠️ Server is waking up, retrying in 5 seconds...');
-      await new Promise(resolve => setTimeout(resolve, 5000));
-      return window.byFetch(path, options); // Retry the request
-    }
-
-    if (!response.ok) {
-      throw new Error(`API Error ${response.status}: ${await response.text()}`);
-    }
-
-    return response;
-
-  } catch (error) {
-    if (error.message.includes('Failed to fetch')) {
-      console.log('⚠️ Connection failed, retrying...');
-      await new Promise(resolve => setTimeout(resolve, 3000));
-      return window.byFetch(path, options);
-    }
-    throw error;
+// Serve the HTML and the API from the same origin. Never send credentials to a fixed server.
+async function api(path, options) {
+  const response = await fetch(path, options);
+  if (response.status === 401 && path !== '/login') {
+    localStorage.clear();
+    location.replace('/login.html');
+    throw new Error('Please sign in again.');
   }
-};
-
-// Also expose a simple constant for inline scripts
-window.API_URL = window.BYTLEARN_API_URL;
+  return response;
+}
+async function signOut() {
+  await fetch('/logout', {method:'POST'});
+  localStorage.clear();
+  location.replace('/welcome.html');
+}
+function escapeText(value) {
+  const node = document.createElement('span');
+  node.textContent = value;
+  return node.innerHTML;
+}
+function studyMarkup(text) {
+  const formulas = [];
+  const plain = text.replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, m => {
+    formulas.push(m);
+    return 'BYTEX' + (formulas.length-1) + 'END';
+  });
+  const box = document.createElement('div');
+  box.innerHTML = DOMPurify.sanitize(marked.parse(plain).replace(/BYTEX(\d+)END/g,
+    (_, i) => escapeText(formulas[i] || '')), {FORBID_TAGS:['img','style','svg','math'],FORBID_ATTR:['style']});
+  for (const a of box.querySelectorAll('a')) {
+    if (!/^\/source\/\d+#page=\d+$/.test(a.getAttribute('href') || '')) a.removeAttribute('href');
+    else {a.target='_blank'; a.rel='noopener';}
+  }
+  renderMathInElement(box, {throwOnError:false,trust:false,delimiters:[
+    {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
+    {left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}
+  ]});
+  return box.innerHTML;
+}

@@ -493,6 +493,15 @@
       transform: translateY(0);
     }
   </style>
+  <link rel="stylesheet" href="./styles/theme.css" />
+  <style>
+    .hero .gradient-text{background:none!important;-webkit-text-fill-color:var(--cobalt)!important;color:var(--cobalt)!important;font-family:var(--font-serif)!important;font-style:italic!important;font-weight:400!important;font-size:1.12em}
+    .hero .heading{color:var(--ink)!important;letter-spacing:-.035em;line-height:1.05}
+    .hero .lead{color:var(--muted)!important;font-weight:500}
+    .hero .badge{background:var(--lime)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;box-shadow:2px 2px 0 var(--ink)!important;font-family:var(--font-mono)!important;font-size:11px!important;text-transform:uppercase;letter-spacing:.08em}
+    .stats .card h3{color:var(--cobalt)!important;font-family:var(--font-mono)!important}
+    .stats .card p{color:var(--muted)!important}
+  </style>
 </head>
 
 <body>
@@ -531,24 +540,41 @@
   <main class="container">
     <section class="hero">
       <!-- Platform identifier badge -->
-      <span class="badge">✨ AI-Powered Education Platform</span>
+      <span class="badge">( NEET-UG · NCERT GROUNDED )</span>
       
-      <!-- Primary value proposition with gradient emphasis -->
+      <!-- Primary value proposition with editorial serif emphasis -->
       <h1 class="heading">Learn Byte by Byte with <span class="gradient-text">BytLearn</span></h1>
       
       <!-- Concise tagline -->
-      <p class="lead">Biology, Physics & Chemistry with BytLearn.</p>
+      <p class="lead">Biology, Physics &amp; Chemistry — built for real NCERT mastery and NEET-UG rigor.</p>
 
       <!-- Call-to-action buttons -->
       <div class="actions">
         <!-- Continue Learning: requires authentication -->
-        <a class="btn" style="background:#fff;color:#5b21b6;" href="./dashboard.html"
+        <a class="btn secondary" href="./dashboard.html"
            onclick="if(localStorage.getItem('authed')!=='1'){event.preventDefault(); location.href='./login.html';}">
            ▶ Continue Learning
         </a>
         
         <!-- Start Journey: directs new users to login/signup -->
-        <a class="btn" href="./login.html">📘 Start Journey</a>
+        <a class="btn" href="./login.html">Start Journey →</a>
+      </div>
+
+      <div class="editorial-marquee" style="margin:34px 0 28px;border-radius:12px;border:1.5px solid #111111;">
+        <div class="editorial-marquee-track">
+          <span>★ 79 NCERT CHAPTERS</span>
+          <span>● BIOLOGY · PHYSICS · CHEMISTRY</span>
+          <span>★ +4 / −1 NEET MARKING</span>
+          <span>● 817 FLASHCARDS</span>
+          <span>★ NCERT-GROUNDED AI TUTOR</span>
+          <span>● MOCK TESTS &amp; ANALYTICS</span>
+          <span>★ 79 NCERT CHAPTERS</span>
+          <span>● BIOLOGY · PHYSICS · CHEMISTRY</span>
+          <span>★ +4 / −1 NEET MARKING</span>
+          <span>● 817 FLASHCARDS</span>
+          <span>★ NCERT-GROUNDED AI TUTOR</span>
+          <span>● MOCK TESTS &amp; ANALYTICS</span>
+        </div>
       </div>
 
       <!-- KEY METRICS

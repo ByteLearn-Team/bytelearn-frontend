@@ -638,6 +638,7 @@
   <script src="api-config.js"></script>
   <style>
     .btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:byt-spin .75s linear infinite;vertical-align:-2px;margin-right:7px}
+    .profile-loader{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;margin-bottom:14px;border-radius:14px;background:rgba(30,41,59,0.72);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:14px;text-align:center}
     @keyframes byt-spin{to{transform:rotate(360deg)}}
     button:disabled{opacity:.72;cursor:not-allowed}
   </style>
@@ -716,6 +717,11 @@
         <button class="pill" data-tab="suggestions">Suggestions</button>
         <button class="pill" data-tab="activity">Activity</button>
       </div>
+    </div>
+
+    <div id="profileLoader" class="profile-loader" style="display:none;">
+      <span class="btn-spinner" style="margin-right:0;"></span>
+      <span>Fetching your progress data…</span>
     </div>
 
     <section id="charts" class="tab">
@@ -907,11 +913,8 @@
     }
 
     async function fetchAndRenderStatistics(studentId) {
-      const loadingMsg = '<div class="li" style="opacity:.85;"><span class="btn-spinner"></span>Loading your progress data… (server may be waking up)</div>';
-      ['topicBars', 'suggestionsList', 'activityList'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = loadingMsg;
-      });
+      const loader = document.getElementById('profileLoader');
+      if (loader) loader.style.display = 'flex';
       try {
         const response = await api(`/students/${studentId}/statistics`);
         
@@ -944,6 +947,8 @@
       } catch (error) {
         console.error('Error fetching statistics:', error);
         usePlaceholderData();
+      } finally {
+        if (loader) loader.style.display = 'none';
       }
     }
 

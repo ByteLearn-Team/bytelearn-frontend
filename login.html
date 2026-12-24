@@ -794,6 +794,10 @@
         return;
       }
 
+      var forgotBtn = forgotPasswordForm.querySelector('button[type="submit"]');
+      var prevForgotHtml = forgotBtn ? forgotBtn.innerHTML : '';
+      if (forgotBtn) { forgotBtn.disabled = true; forgotBtn.innerHTML = '<span class="btn-spinner"></span>Sending code…'; }
+
       try {
         var res = await api('/forgot_password', {
           method: 'POST',
@@ -816,6 +820,8 @@
         
       } catch (err) {
         showMessage(document.getElementById('forgotMessage'), 'Error: ' + err.message, 'error');
+      } finally {
+        if (forgotBtn) { forgotBtn.disabled = false; forgotBtn.innerHTML = prevForgotHtml; }
       }
     });
 
@@ -829,6 +835,10 @@
         showMessage(document.getElementById('otpMessage'), 'Please enter a valid 6-digit code', 'error');
         return;
       }
+
+      var otpBtn = verifyOtpForm.querySelector('button[type="submit"]');
+      var prevOtpHtml = otpBtn ? otpBtn.innerHTML : '';
+      if (otpBtn) { otpBtn.disabled = true; otpBtn.innerHTML = '<span class="btn-spinner"></span>Verifying…'; }
 
       try {
         var res = await api('/verify_reset_otp', {
@@ -854,6 +864,8 @@
         
       } catch (err) {
         showMessage(document.getElementById('otpMessage'), 'Error: ' + err.message, 'error');
+      } finally {
+        if (otpBtn) { otpBtn.disabled = false; otpBtn.innerHTML = prevOtpHtml; }
       }
     });
 
@@ -900,6 +912,10 @@
         return;
       }
 
+      var resetBtn = newPasswordForm.querySelector('button[type="submit"]');
+      var prevResetHtml = resetBtn ? resetBtn.innerHTML : '';
+      if (resetBtn) { resetBtn.disabled = true; resetBtn.innerHTML = '<span class="btn-spinner"></span>Updating password…'; }
+
       try {
         var res = await api('/reset_password', {
           method: 'POST',
@@ -926,6 +942,8 @@
         
       } catch (err) {
         showMessage(document.getElementById('newPasswordMessage'), 'Error: ' + err.message, 'error');
+      } finally {
+        if (resetBtn) { resetBtn.disabled = false; resetBtn.innerHTML = prevResetHtml; }
       }
     });
 

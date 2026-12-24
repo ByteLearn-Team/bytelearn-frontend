@@ -1,15 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="/favicon.png" type="image/png" /> <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-  <link rel="manifest" href="/manifest.json">
   <meta charset="utf-8" />
   <title>BytLearn – Learn</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
-  <script src="./api-config.js"></script>
   <style>
     :root {
       --border: rgba(255,255,255,0.2);
@@ -1160,7 +1157,68 @@
 }
 
   </style>
-</head>
+  <script src="api-config.js"></script>
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <script src="vendor/katex.min.js"></script><script src="vendor/auto-render.min.js"></script>
+  <script src="vendor/marked.umd.js"></script><script src="vendor/purify.min.js"></script>
+  <style>.summary-text,.card-back,.katex-display,.summary-text table{overflow:auto;max-width:100%;overflow-wrap:anywhere}.summary-text a{color:inherit;text-decoration:underline}.card-back p{margin:0.3em 0}</style>
+<style>
+    #summary .grid {display:block; height:auto; max-height:none; min-width:0}
+    #summary .summary-text {max-height:none; height:auto; display:block; padding:clamp(16px,3vw,36px); margin:16px 0; text-align:left; overflow-wrap:anywhere}
+    #summary .summary-text p {background:none;border:none;padding:0;margin:.55em 0;text-align:left;font-weight:400;font-size:1rem;line-height:1.7}
+    #summary .summary-text p:hover {transform:none}
+    #summary .summary-text h2 {font-size:1.45rem;line-height:1.3}
+    #summary .summary-text h3 {margin:1.4em 0 .2em;color:#d8caff;font-size:1.05rem}
+    #summary .summary-text a {font-size:.87rem;color:#b9ddff}
+    #summary .summary-text summary {cursor:pointer}
+    #summary .katex {font-size:1.07em}
+    </style><style>
+#summary .summary-text {width:100%;max-width:100%;box-sizing:border-box;margin:16px auto;font-size:17px;line-height:1.75;letter-spacing:normal}
+#summary .summary-text :is(p,h1,h2,h3,h4,li,blockquote,td,th) {text-align:left!important;text-align-last:auto;overflow-wrap:anywhere}
+#summary .summary-text :is(h1,h2) {font-size:1.65rem;line-height:1.3;margin:0 0 1.2rem}
+#summary .summary-text h3 {font-size:1.18rem;line-height:1.4;margin-top:1.7rem}
+#summary .summary-text table {display:block;overflow-x:auto;border-collapse:collapse;font-size:.95rem}
+#summary .summary-text :is(td,th) {padding:10px;min-width:9em;border:1px solid #ffffff33}
+#summary .summary-text th {background:#ffffff12}
+#summary .summary-text :is(ul,ol) {padding-left:1.4em}
+#summary .summary-text li {margin:.5em 0}
+#summary .summary-text p {font-size:inherit}
+#summary .summary-text p:hover {background:none}
+#summary .summary-text strong {color:#fff}
+#flashcards .card-item {max-width:95%;overflow-y:auto;justify-content:safe center}
+#flashcards .flashcard-title {max-width:100%;line-height:1.4;overflow-wrap:anywhere}
+#flashcards .flashcard-content {max-width:100%;overflow-wrap:anywhere;flex-shrink:0;max-height:none}
+#flashcards .flashcard-prompt {font-size:14px;color:#ded7ff}
+#flashcards .card-item p {margin:0.3em 0}
+</style><style>
+#flashcards .flashcard-container {height:auto;min-height:340px;display:grid;grid-template-columns:minmax(0,1fr);padding:14px 60px 32px;box-sizing:border-box}
+#flashcards .flashcard-container {perspective:1200px;overflow:clip}
+#flashcards .card-item {grid-area:1/1;left:auto!important;right:auto!important;position:relative;justify-self:center;width:72%;max-width:570px;min-height:300px;height:auto;box-sizing:border-box;transition:transform .36s ease,opacity .32s ease;backface-visibility:hidden}
+#flashcards .card-item:not(.current){position:absolute;pointer-events:none;opacity:0;transform:translateX(var(--shift)) scale(.68);z-index:1;max-height:300px;overflow:hidden}
+#flashcards .card-item.preview{opacity:.48;transform:translateX(var(--shift)) scale(.79);z-index:2;background-color:#32395e}
+#flashcards .card-item.preview .flashcard-prompt{visibility:hidden}
+#flashcards .card-item.current{transform:translateX(0) scale(1);z-index:5}
+@media(prefers-reduced-motion:reduce){#flashcards .card-item{transition:none}}
+#flashcards .card-item.current {position:relative;left:auto;transform:none;justify-self:center;box-sizing:border-box;width:72%;max-width:570px;height:auto;min-height:300px;overflow:visible;padding:clamp(18px,3vw,36px);background-color:#27365b}
+#flashcards .flashcard-content {overflow:visible;hyphens:none;word-spacing:normal;text-align:left;text-align-last:auto}
+#flashcards .flashcard-content p {text-align:left!important;line-height:1.65;font-weight:500}
+#flashcards .flashcard-title p {margin:0}
+#flashcards .nav-arrow {z-index:12}
+@media(max-width:600px){
+ .container {padding:14px}
+ header.container > .row {flex-direction:column;align-items:center}
+ header .btn {padding:10px 12px;font-size:14px}
+ .pills {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pills .pill {padding:10px 4px;white-space:normal}
+ .tab > .row {flex-wrap:wrap}
+ #rag-chat-input {min-width:0}
+ #flashcards .flashcard-container {padding:10px 0 76px}
+ #flashcards .nav-arrow {top:auto;bottom:22px;transform:none}
+ #flashcards .card-item.current {min-height:230px;width:100%}
+ #flashcards .flashcard-title {font-size:17px}
+ #summary .summary-text {padding:16px}
+}
+</style></head>
 
 <body>
   <div class="overlay"></div>
@@ -1178,7 +1236,7 @@
         <a class="btn" href="./dashboard.html">Dashboard</a>
         <a class="btn" href="./profile.html" title="Profile">Profile</a>
         <a class="btn" href="./welcome.html"
-           onclick="event.preventDefault(); localStorage.removeItem('authed'); location.href='./welcome.html';">
+           onclick="event.preventDefault(); signOut();">
           Sign Out
         </a>
       </div>
@@ -1222,7 +1280,7 @@
       <div class="ai-disclaimer">
         <div class="ai-disclaimer-icon">i</div>
         <p class="ai-disclaimer-text">
-          <strong>AI-Generated Content:</strong> Responses are powered by AI and may not be 100% accurate. Always verify important information with your teacher or textbook.
+          <strong>NCERT sources</strong> · Groq uses NCERT passages. If Groq is unavailable, excerpts are labelled separately. Page references point to the source chapter.
         </p>
       </div>
       
@@ -1246,13 +1304,13 @@
       <div class="ai-disclaimer">
         <div class="ai-disclaimer-icon">i</div>
         <p class="ai-disclaimer-text">
-          <strong>AI-Generated Content:</strong> Quiz questions are AI-generated and may contain errors. Use for practice and always refer to your textbook for exam preparation.
+          <strong>NCERT practice</strong> · Groq can write questions from your chapter. When AI is unavailable, you’ll get textbook recall questions.
         </p>
       </div>
       <p>Test yourself with chapter-based MCQ questions and instant feedback.</p>
       
       <div id="quiz-controls" style="margin:18px 0;">
-        <button id="generate-quiz-btn" class="btn" style="font-size:16px;padding:12px 28px;">Generate Quiz</button>
+        <button id="generate-quiz-btn" class="btn" style="font-size:16px;padding:12px 28px;">🎯 Generate Quiz</button>
       </div>
       
       <div id="quiz-placeholder"></div>
@@ -1273,6 +1331,7 @@
           <button class="btn" id="closeQuizBtn" style="padding:8px 16px;">✕ Close</button>
         </div>
         
+        <div id="quizOrigin" style="text-align:center;color:#c4b5fd;font-size:14px;margin:6px 0;overflow-wrap:anywhere" aria-live="polite"></div>
         <div id="quizContent"></div>
         
         <div class="quiz-controls" id="quizControls">
@@ -1312,11 +1371,11 @@
     let currentModalResolver;
 
     function showAlert(message, title = 'Notification') {
-      if (alertModalTitle) alertModalTitle.textContent = title;
-      if (alertModalMessage) alertModalMessage.textContent = message;
-      if (alertCancelBtn) alertCancelBtn.style.display = 'none';
-      if (alertOkBtn) alertOkBtn.textContent = 'OK';
-      alertModal?.classList.add('active');
+      alertModalTitle.textContent = title;
+      alertModalMessage.textContent = message;
+      alertCancelBtn.style.display = 'none';
+      alertOkBtn.textContent = 'OK';
+      alertModal.classList.add('active');
 
       return new Promise(resolve => {
         currentModalResolver = { resolve, type: 'alert' };
@@ -1324,18 +1383,18 @@
     }
 
     function showConfirm(message, title = 'Confirmation') {
-      if (alertModalTitle) alertModalTitle.textContent = title;
-      if (alertModalMessage) alertModalMessage.textContent = message;
-      if (alertCancelBtn) alertCancelBtn.style.display = 'inline-flex';
-      if (alertOkBtn) alertOkBtn.textContent = 'Confirm';
-      alertModal?.classList.add('active');
+      alertModalTitle.textContent = title;
+      alertModalMessage.textContent = message;
+      alertCancelBtn.style.display = 'inline-flex';
+      alertOkBtn.textContent = 'Confirm';
+      alertModal.classList.add('active');
 
       return new Promise(resolve => {
         currentModalResolver = { resolve, type: 'confirm' };
       });
     }
 
-    alertOkBtn?.addEventListener('click', () => {
+    alertOkBtn.addEventListener('click', () => {
       if (!currentModalResolver) return;
       alertModal.classList.remove('active');
       if (currentModalResolver.type === 'alert') {
@@ -1346,20 +1405,13 @@
       currentModalResolver = null;
     });
 
-    alertCancelBtn?.addEventListener('click', () => {
+    alertCancelBtn.addEventListener('click', () => {
       if (!currentModalResolver || currentModalResolver.type !== 'confirm') return;
       alertModal.classList.remove('active');
       currentModalResolver.resolve(false);
       currentModalResolver = null;
     });
     // --- End Custom Modal Logic ---
-
-    // convenience: prefer window.byFetch (provided by api-config.js) and fallback to fetch with API_URL
-    const apiFetch = window.byFetch ? window.byFetch : (p, opts) => {
-      const base = window.API_URL || '';
-      if (/^https?:\/\//i.test(p)) return fetch(p, opts);
-      return fetch((base || '') + p, opts);
-    };
 
     const pills = document.querySelectorAll(".pill[data-tab]");
     const tabs = document.querySelectorAll(".tab");
@@ -1389,90 +1441,33 @@
         return;
       }
       try {
-        const res = await apiFetch("/summaries");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await api("/summaries?chapter_id=" + chapterId);
         const summaries = await res.json();
-        const filtered = summaries.filter((s) => Number(s.chapter_id) === chapterId);
+        const filtered = summaries.filter((s) => s.chapter_id === chapterId);
         if (filtered.length > 0) {
           grid.innerHTML = "";
           filtered.forEach((summary) => {
-            let text = summary.summary_data || '';
-            const lines = text.split('\n');
-            let formattedHtml = '';
-            let isInKeyTermsSection = false;
-            let currentParagraph = '';
-            let keyTermBuffer = '';
-
-            for (let i = 0; i < lines.length; i++) {
-              const line = lines[i].trim();
-
-              if (line === 'Key Terms') {
-                if (currentParagraph) {
-                  formattedHtml += `<p>${currentParagraph}</p>`;
-                  currentParagraph = '';
-                }
-                isInKeyTermsSection = true;
-                formattedHtml += `<div class="heading">${line}</div>`;
-                continue;
-              } else if (line.startsWith('Section:') || line.startsWith('Section ') ||
-                         /^\d+\.\d+\s/.test(line) || line === 'Chapter Summary' ||
-                         line === 'High-Yield Exam Facts') {
-                if (keyTermBuffer) {
-                  formattedHtml += `<p>${keyTermBuffer}</p>`;
-                  keyTermBuffer = '';
-                }
-                if (currentParagraph) {
-                  formattedHtml += `<p>${currentParagraph}</p>`;
-                  currentParagraph = '';
-                }
-                isInKeyTermsSection = false;
-                formattedHtml += `<div class="heading">${line}</div>`;
-                continue;
-              }
-
-              if (isInKeyTermsSection && line) {
-                if (line.match(/\[pg\.\d+\]/i)) {
-                  keyTermBuffer += (keyTermBuffer ? ' ' : '') + line;
-                  let formattedTerm = keyTermBuffer;
-                  const words = keyTermBuffer.split(' ');
-                  if (words.length >= 3) {
-                    let termNameLength = 1;
-                    if (words.length > 1 && words[1].length <= 15 && !words[1].match(/\[pg\./i)) {
-                      termNameLength = 2;
-                    }
-                    const termName = words.slice(0, termNameLength).join(' ');
-                    const rest = words.slice(termNameLength).join(' ');
-                    formattedTerm = `<strong>${termName}:</strong> ${rest}`;
-                  }
-                  formattedHtml += `<p>${formattedTerm}</p>`;
-                  keyTermBuffer = '';
-                } else {
-                  keyTermBuffer += (keyTermBuffer ? ' ' : '') + line;
-                }
-              } else if (!isInKeyTermsSection && line) {
-                if (currentParagraph) currentParagraph += ' ';
-                currentParagraph += line;
-              } else if (!isInKeyTermsSection && currentParagraph) {
-                formattedHtml += `<p>${currentParagraph}</p>`;
-                currentParagraph = '';
+            const formattedHtml = studyMarkup(summary.summary_data);
+            const section = document.createElement(summary.original ? 'details' : 'article');
+            section.className = 'summary-text';
+            section.innerHTML = (summary.original ? '<summary>Original chapter notes</summary>' : '') + formattedHtml;
+            if (!summary.original) {
+              const check = [...section.querySelectorAll('h3')].find(h => h.textContent === 'Check your understanding');
+              const solution = check?.nextElementSibling?.nextElementSibling;
+              if (solution?.tagName === 'P') {
+                const reveal = document.createElement('details');
+                reveal.innerHTML = '<summary>Show worked answer</summary>';
+                solution.replaceWith(reveal);
+                reveal.appendChild(solution);
               }
             }
-
-            if (keyTermBuffer) {
-              formattedHtml += `<p>${keyTermBuffer}</p>`;
-            }
-            if (currentParagraph) {
-              formattedHtml += `<p>${currentParagraph}</p>`;
-            }
-
-            grid.innerHTML += `<div class="summary-text">${formattedHtml}</div>`;
+            grid.appendChild(section);
           });
         } else {
           grid.innerHTML = '<div class="error-message">No summaries found for this chapter.</div>';
         }
       } catch (e) {
-        grid.innerHTML = `<div class="error-message">Error loading summaries: ${e.message}</div>`;
-        console.error('loadSummaries error', e);
+        grid.innerHTML = `<div class="error-message">Error loading summaries: ${escapeText(e.message)}</div>`;
       }
     }
 
@@ -1486,10 +1481,9 @@
         return;
       }
       try {
-        const res = await apiFetch("/flashcards");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await api("/flashcards?chapter_id=" + chapterId);
         const flashcards = await res.json();
-        const filtered = flashcards.filter((f) => Number(f.chapter_id) === chapterId);
+        const filtered = flashcards.filter((f) => f.chapter_id === chapterId);
         if (filtered.length > 0) {
           grid.innerHTML = `
             <div class="nav-arrow left" id="prev-card">←</div>
@@ -1510,6 +1504,10 @@
           let isFlipped = false;
           const allCards = filtered.map((flashcard) => {
             const raw = (flashcard.flashcard_data || '').replace(/\r/g, '');
+            if (raw.trim().startsWith('{')) {
+              const item = JSON.parse(raw);
+              return {topic:studyMarkup(item.front),keypoint:studyMarkup(item.back)};
+            }
             let topic = '', keypoint = '';
             if (/Key Point:/i.test(raw)) {
               const parts = raw.split(/Key Point:/i);
@@ -1526,28 +1524,41 @@
             }
             topic = topic.replace(/\|/g, '').replace(/\[\d+\]/g, '').trim();
             keypoint = keypoint.replace(/\|/g, '').replace(/\[\d+\]/g, '').trim();
-            return { topic, keypoint };
+            return {topic:studyMarkup(topic), keypoint:studyMarkup(keypoint)};
           });
           function createCard(index, cardData) {
             const cardEl = document.createElement('div');
             cardEl.className = 'card-item card-front';
             cardEl.dataset.index = index;
-            cardEl.innerHTML = `<div class="flashcard-prompt">Tap to reveal (${index + 1}/${allCards.length})</div>`;
-            cardEl.addEventListener('click', function() {
-              if (parseInt(cardEl.dataset.index) !== currentCardIndex) return;
-              if (!isFlipped) {
-                cardEl.classList.remove('card-front');
-                cardEl.classList.add('card-back');
-                cardEl.innerHTML = `
-                  <div class="flashcard-title">${cardData.topic}</div>
-                  <div class="flashcard-content">${cardData.keypoint}</div>
-                `;
-                isFlipped = true;
-              } else {
-                cardEl.classList.remove('card-back');
-                cardEl.classList.add('card-front');
-                cardEl.innerHTML = `<div class="flashcard-prompt">Tap to reveal (${index + 1}/${allCards.length})</div>`;
-                isFlipped = false;
+            const front = document.createElement('div');
+            front.className = 'flashcard-title';
+            front.innerHTML = cardData.topic;
+            const hint = document.createElement('div');
+            hint.className = 'flashcard-prompt';
+            hint.textContent = 'Tap to reveal · ' + (index + 1) + ' / ' + allCards.length;
+            const answer = document.createElement('div');
+            answer.className = 'flashcard-content';
+            answer.innerHTML = cardData.keypoint;
+            cardEl.append(front, hint, answer);
+            cardEl.setAttribute('role','button');
+            cardEl.showAnswer = visible => {
+              answer.hidden = !visible;
+              hint.hidden = visible;
+              cardEl.classList.toggle('card-front',!visible);
+              cardEl.classList.toggle('card-back',visible);
+              cardEl.setAttribute('aria-expanded',String(visible));
+              cardEl.scrollTop = 0;
+            };
+            cardEl.showAnswer(false);
+            cardEl.addEventListener('keydown', e => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cardEl.click(); }
+            });
+            cardEl.addEventListener('click', () => {
+              if (index !== currentCardIndex) return;
+              isFlipped = answer.hidden;
+              cardEl.showAnswer(isFlipped);
+              if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                cardEl.animate([{transform:'rotateY(-84deg)',opacity:.4},{transform:'rotateY(0deg)',opacity:1}], {duration:310,easing:'ease-out'});
               }
             });
             return cardEl;
@@ -1561,6 +1572,12 @@
           function updateCardPositions() {
             const cards = Array.from(container.children);
             cards.forEach((card, idx) => {
+              const offset = idx - currentCardIndex;
+              card.style.setProperty('--shift', (Math.sign(offset) * (Math.abs(offset) === 1 ? 89 : 126)) + '%');
+              card.classList.toggle('preview', Math.abs(offset) === 1);
+              card.setAttribute('aria-hidden', String(offset !== 0));
+              card.tabIndex = idx === currentCardIndex ? 0 : -1;
+              if (idx !== currentCardIndex) card.showAnswer(false);
               card.classList.remove('visited', 'current', 'unvisited');
               if (idx < currentCardIndex) {
                 card.classList.add('visited');
@@ -1643,26 +1660,13 @@
                   e.preventDefault();
                 }
               }
-            } else if (Math.abs(e.deltaY) > threshold) {
-              if (e.deltaY > 0 && currentCardIndex < allCards.length - 1) {
-                currentCardIndex++;
-                isFlipped = false;
-                updateCardPositions();
-                e.preventDefault();
-              } else if (e.deltaY < 0 && currentCardIndex > 0) {
-                currentCardIndex--;
-                isFlipped = false;
-                updateCardPositions();
-                e.preventDefault();
-              }
             }
           }, { passive: false });
         } else {
           grid.innerHTML = '<div class="error-message">No flashcards found for this chapter.</div>';
         }
       } catch (e) {
-        grid.innerHTML = `<div class="error-message">Error loading flashcards: ${e.message}</div>`;
-        console.error('loadFlashcards error', e);
+        grid.innerHTML = `<div class="error-message">Error loading flashcards: ${escapeText(e.message)}</div>`;
       }
     }
 
@@ -1682,75 +1686,45 @@
           isFirstDoubt = false;
         }
 
-        ragChatHistory.innerHTML += `<div style="text-align:left;"><span style="font-weight:700;color:#233876;">You:</span> <span style="color:#fff;">${question}</span></div>`;
+        ragChatHistory.innerHTML += `<div style="text-align:left;"><span style="font-weight:700;color:#a5d8ff;">You:</span> <span style="color:#fff;">${escapeText(question)}</span></div>`;
         ragChatInput.value = '';
         ragChatInput.disabled = true;
         const loadingId = 'rag-loading-' + Date.now();
-        ragChatHistory.innerHTML += `<div id="${loadingId}" style="color:#aaa;text-align:left;">AI is thinking...</div>`;
+        ragChatHistory.innerHTML += `<div id="${loadingId}" style="color:#aaa;text-align:left;">Checking NCERT…</div>`;
         ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
 
         try {
           const studentId = localStorage.getItem('currentUserId') || null;
           const chapterId = localStorage.getItem('selectedChapterId') || null;
 
-          const backendRes = await apiFetch('/generate', {
+          // ✅ Use /ask-doubt endpoint instead of /generate
+          const backendRes = await api('/ask-doubt', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: question, student_id: studentId, chapter_id: chapterId })
+            body: JSON.stringify({ 
+              question: question, 
+              user_id: studentId ? parseInt(studentId) : null, 
+              chapter_id: chapterId ? parseInt(chapterId) : null 
+            })
           });
-
+          
           const backendData = await backendRes.json();
-
-          if (backendRes.ok && backendData && backendData.doubt_id) {
-            const doubtId = backendData.doubt_id;
-            document.getElementById(loadingId).innerHTML = 'Processing your question...';
-
-            let attempts = 0;
-            const maxAttempts = 30;
-
-            async function pollForDoubtResponse(doubtId) {
-              attempts++;
-              if (attempts > maxAttempts) {
-                document.getElementById(loadingId)?.remove();
-                ragChatHistory.innerHTML += `<div style="color:#f55;text-align:left;">Sorry, the request took too long. Please try again.</div>`;
-                ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
-                ragChatInput.disabled = false;
-                ragChatInput.focus();
-                return;
-              }
-
-              try {
-                const pollRes = await apiFetch(`/doubt/${doubtId}`);
-                if (!pollRes.ok) throw new Error(`HTTP ${pollRes.status}`);
-                const pollData = await pollRes.json();
-
-                if (pollData.response !== null && pollData.response !== undefined) {
-                  document.getElementById(loadingId)?.remove();
-                  ragChatHistory.innerHTML += `<div style="text-align:left;"><span style="font-weight:700;color:#ffe066;">AI:</span> <span style="color:var(--muted);">${pollData.response}</span></div>`;
-                  ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
-                  ragChatInput.disabled = false;
-                  ragChatInput.focus();
-                } else {
-                  setTimeout(() => pollForDoubtResponse(doubtId), 1500);
-                }
-              } catch (err) {
-                console.warn('Polling error:', err);
-                setTimeout(() => pollForDoubtResponse(doubtId), 1500);
-              }
-            }
-
-            setTimeout(() => pollForDoubtResponse(doubtId), 1000);
-
+          
+          if (backendRes.ok && backendData && backendData.answer) {
+            document.getElementById(loadingId)?.remove();
+            ragChatHistory.innerHTML += `<div style="text-align:left;"><span style="font-weight:700;color:#ffe066;">${escapeText(backendData.mode)}</span><br><span style="color:var(--muted);">${escapeText(backendData.answer).replaceAll('\n','<br>')}</span><br><small>${escapeText(backendData.reference || '')} ${backendData.sources.map(r => escapeText(r.chapter || '')+' p. '+Number(r.page)).join(' ')}</small></div>`;
+            ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
+            ragChatInput.disabled = false;
+            ragChatInput.focus();
           } else {
-            throw new Error('Failed to create doubt');
+            throw new Error(backendData.error || 'Failed to get answer');
           }
         } catch (err) {
           document.getElementById(loadingId)?.remove();
-          ragChatHistory.innerHTML += `<div style="color:#f55;text-align:left;">Error: Could not get answer. ${err.message}</div>`;
+          ragChatHistory.innerHTML += `<div style="color:#f55;text-align:left;">Error: Could not get answer. ${escapeText(err.message)}</div>`;
           ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
           ragChatInput.disabled = false;
           ragChatInput.focus();
-          console.error('doubt submit error', err);
         }
       });
     }
@@ -1768,6 +1742,7 @@
     const quizNav = document.getElementById('quizNav');
 
     let quizData = [];
+    let quizTicket;
     let currentQuestion = 0;
     let userAnswers = [];
     let quizStartTime = null;
@@ -1800,7 +1775,7 @@
     if (generateQuizBtn) {
       generateQuizBtn.addEventListener('click', async function() {
         const chapterId = Number(localStorage.getItem("selectedChapterId"));
-
+        
         if (!chapterId) {
           await showAlert('Please select a chapter from the Dashboard first.', 'Chapter Not Selected');
           return;
@@ -1810,10 +1785,10 @@
         generateQuizBtn.textContent = '⏳ Generating with AI...';
 
         try {
-          const response = await apiFetch('/generate_quiz', {
+          const response = await api('/generate_quiz', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+            body: JSON.stringify({ 
               chapter_id: chapterId,
               num_questions: 10
             })
@@ -1827,7 +1802,10 @@
           }
 
           if (data.quiz && data.quiz.length > 0) {
-            quizData = data.quiz.map(q => ({
+            quizTicket = data.ticket;
+          const origin = document.getElementById('quizOrigin');
+          if (origin) origin.textContent = data.mode + (data.ai_count && data.ai_count < data.quiz.length ? ' · Remaining questions use NCERT text' : '');
+          quizData = data.quiz.map(q => ({
               question: q.question,
               options: q.options,
               correct_answer: q.correct_answer.charCodeAt(0) - 65,
@@ -1837,7 +1815,7 @@
             userAnswers = new Array(quizData.length).fill(null);
             currentQuestion = 0;
             quizSubmitted = false;
-
+            
             quizModal.classList.add('active');
             startTimer();
             renderQuestion();
@@ -1846,7 +1824,7 @@
           }
         } catch (error) {
           console.error('Quiz generation error:', error);
-          await showAlert('Error generating quiz: ' + (error.message || error), 'Error');
+          await showAlert('Error generating quiz: ' + error.message, 'Error');
         } finally {
           generateQuizBtn.disabled = false;
           generateQuizBtn.textContent = '🎯 Generate Quiz';
@@ -2001,25 +1979,16 @@
             return;
           }
 
-          const quizPayloadForBackend = quizData.map(q => {
-            return {
-              question: q.question,
-              options: q.options,
-              correct_answer: String.fromCharCode(65 + q.correct_answer),
-              explanation: q.explanation
-            };
-          });
-
           const payload = {
+            ticket: quizTicket,
             student_id: parseInt(studentId),
             chapter_id: parseInt(chapterId),
-            quiz: quizPayloadForBackend,
             user_answers: userAnswers,
             total_time_seconds: totalTime
           };
 
           try {
-            const response = await apiFetch('/save_quiz_result', {
+            const response = await api('/save_quiz_result', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)

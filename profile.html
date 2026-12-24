@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="icon" href="/favicon.png" type="image/png" /> <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-  <link rel="manifest" href="/manifest.json">
   <meta charset="utf-8" />
   <title>BytLearn Profile</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -637,11 +635,10 @@
       color: #67e8f9;
     }
   </style>
-  <script src="./api-config.js"></script>
+  <script src="api-config.js"></script>
 </head>
 
 <body>
-
   <div class="scene">
     <div class="blob a"></div>
     <div class="blob b"></div>
@@ -660,7 +657,7 @@
       
       <div class="row" style="gap: 10px;">
         <a class="btn" href="dashboard.html">Dashboard</a>
-        <a class="btn" href="welcome.html" onclick="event.preventDefault(); localStorage.clear(); location.href='welcome.html';">Sign Out</a>
+        <a class="btn" href="welcome.html" onclick="event.preventDefault(); signOut();">Sign Out</a>
       </div>
     </div>
   </header>
@@ -678,7 +675,7 @@
         </div>
         
         <div style="display: flex; gap: 8px; align-items: center;">
-          <span class="badge">Biology AI – Student Dashboard</span>
+          <span class="badge">BytLearn – Student Dashboard</span>
           <button class="btn edit-profile-btn" id="editProfileBtn">✏️</button>
         </div>
       </div>
@@ -868,8 +865,8 @@
           return;
         }
 
-  const studentsRes = await byFetch('/students');
-  const students = await studentsRes.json();
+        const studentsRes = await api('/students');
+        const students = await studentsRes.json();
         const student = students.find(s => String(s.student_id) === String(studentId));
         
         if (student) {
@@ -906,7 +903,7 @@
 
     async function fetchAndRenderStatistics(studentId) {
       try {
-  const response = await byFetch(`/students/${studentId}/statistics`);
+        const response = await api(`/students/${studentId}/statistics`);
         
         if (!response.ok) {
           console.error('Failed to fetch statistics');
@@ -1062,7 +1059,7 @@
       
       list.innerHTML = (!activities || activities.length === 0)
         ? '<div class="li"><div style="opacity:0.7;">No recent activity.</div></div>'
-        : activities.map(a => `<div class="li row" style="justify-content: space-between;"><div><div style="font-weight: 600;">${a.activity}</div><div style="opacity: 1; text-align: left; font-size: 12px;">${formatDate(a.date)}</div></div><div style="text-align: right;">${a.score !== null ? `<div>Score: ${a.score}</div>` : '<div></div>'}<div style="opacity: 1; font-size: 12px;">${a.time ? `Time: ${a.time}` : ''}</div></div></div>`).join('');
+        : activities.map(a => `<div class="li row" style="justify-content: space-between;"><div><div style="font-weight: 600;">${a.activity}</div><div style="opacity: 1; font-size: 12px;">${formatDate(a.date)}</div></div><div style="text-align: right;">${a.score !== null ? `<div>Score: ${a.score}</div>` : '<div></div>'}<div style="opacity: 1; font-size: 12px;">${a.time ? `Time: ${a.time}` : ''}</div></div></div>`).join('');
     }
 
     const pills = document.querySelectorAll('.pill[data-tab]');
@@ -1141,7 +1138,7 @@
       if (!newName) { showMessage(editMessage, 'Name cannot be empty', 'error'); return; }
 
       try {
-        const response = await byFetch(`/students/${profileData.student_id}`, {
+        const response = await api(`/students/${profileData.student_id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: newName, profile_picture: currentProfilePicture })
@@ -1154,6 +1151,7 @@
         }
 
         profileData.name = newName;
+        localStorage.setItem('currentUserName', newName);
         profileData.profile_picture = currentProfilePicture;
         updateProfileDisplay();
 

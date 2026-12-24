@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="/favicon.png" type="image/png" /> <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-  <link rel="manifest" href="/manifest.json">
   <meta charset="utf-8" />
-  <title>BytLearn — Dashboard</title>
+  <title>BytLearn – Dashboard</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <style>
@@ -378,13 +376,10 @@
       margin: 0;
     }
   </style>
-
-  <!-- ADDED: central API config so frontend respects BYTLEARN_API_URL -->
-  <script src="./api-config.js"></script>
+  <script src="api-config.js"></script>
 </head>
 
 <body>
-
   <div class="overlay"></div>
 
   <!-- Header with logo and user information -->
@@ -405,7 +400,7 @@
         </div>
         <a class="btn" href="./profile.html">Profile</a>
         <a class="btn" href="./welcome.html" 
-           onclick="event.preventDefault(); localStorage.removeItem('authed'); location.href='./welcome.html';">
+           onclick="event.preventDefault(); signOut();">
            Sign Out
         </a>
       </div>
@@ -554,13 +549,6 @@
     // Start with class selection panel active
     setFlow('class');
 
-    // Prefer centralized byFetch from api-config.js but fall back to fetch + API_URL
-    const apiFetch = window.byFetch ? window.byFetch : (path, opts) => {
-      const base = (window.BYTLEARN_API_URL || window.API_URL || '');
-      if (/^https?:\/\//i.test(path)) return fetch(path, opts);
-      return fetch(base + path, opts);
-    };
-
     /**
      * Fetches all available classes from the API and displays them
      * When a class is clicked:
@@ -569,7 +557,7 @@
      * 3. Loads subjects for that class
      */
     async function loadClasses() {
-      const response = await apiFetch('/classes');
+      const response = await api('/classes');
       const classes = await response.json();
       const classPanel = document.getElementById('panel-class');
       
@@ -617,7 +605,7 @@
      * 3. Loads chapters for that subject
      */
     async function loadSubjects(classId) {
-      const response = await apiFetch('/subjects');
+      const response = await api('/subjects');
       const subjects = await response.json();
       
       // Filter to show only subjects belonging to the selected class
@@ -658,7 +646,7 @@
      * 2. Navigates to the learning page
      */
     async function loadChapters(subjectId) {
-      const response = await apiFetch('/chapters');
+      const response = await api('/chapters');
       const chapters = await response.json();
       
       // Filter to show only chapters belonging to the selected subject

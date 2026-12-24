@@ -1707,6 +1707,7 @@ button:disabled {opacity:.72;cursor:not-allowed}
     const ragChatInput = document.getElementById('rag-chat-input');
     const ragChatHistory = document.getElementById('rag-chat-history');
     let isFirstDoubt = true;
+    const doubtConversation = [];
 
     if (ragChatForm && ragChatInput && ragChatHistory) {
       ragChatForm.addEventListener('submit', async function(e) {
@@ -1740,13 +1741,17 @@ button:disabled {opacity:.72;cursor:not-allowed}
             body: JSON.stringify({ 
               question: question, 
               user_id: studentId ? parseInt(studentId) : null, 
-              chapter_id: chapterId ? parseInt(chapterId) : null 
+              chapter_id: chapterId ? parseInt(chapterId) : null,
+              history: doubtConversation.slice(-6)
             })
           });
           
           const backendData = await backendRes.json();
           
           if (backendRes.ok && backendData && backendData.answer) {
+            doubtConversation.push({ role: 'user', content: question });
+            doubtConversation.push({ role: 'assistant', content: backendData.answer });
+            if (doubtConversation.length > 12) doubtConversation.splice(0, doubtConversation.length - 12);
             document.getElementById(loadingId)?.remove();
             const srcText = (backendData.sources || []).map(r => escapeText(r.chapter || '') + ' p. ' + Number(r.page)).join(' · ');
             ragChatHistory.innerHTML += `<div style="text-align:left;margin-bottom:16px;line-height:1.65;"><span style="font-weight:700;color:#ffe066;">${escapeText(backendData.mode)}</span><br><span style="color:var(--muted);">${escapeText(backendData.answer).replaceAll('\n','<br>')}</span>${srcText ? `<br><small style="color:#94a3b8;">${srcText}</small>` : ''}</div>`;

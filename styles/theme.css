@@ -500,6 +500,205 @@ textarea::placeholder {
   to { transform: translateX(-50%); }
 }
 
+/* Dark theme palette (toggled via data-theme="dark" on <html>) */
+html[data-theme="dark"] {
+  --bg: #0E1117;
+  --surface: #161B26;
+  --card: #1C2331;
+  --ink: #F4F4F5;
+  --ink-soft: #D4D4D8;
+  --muted: #A1A1AA;
+  --line: #3F475A;
+  --line-soft: rgba(255, 255, 255, 0.12);
+  --cobalt: #4D7CFE;
+  --cobalt-dark: #3366FF;
+  --glass: #1C2331;
+  --border: #3F475A;
+  --shadow-sm: 2px 2px 0 #000000;
+  --shadow-md: 4px 4px 0 #000000;
+  --shadow-lg: 6px 6px 0 #000000;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px) !important;
+}
+
+html[data-theme="dark"] header.container > .row,
+html[data-theme="dark"] header .row,
+html[data-theme="dark"] header,
+html[data-theme="dark"] nav {
+  background: rgba(22, 27, 38, 0.92) !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .quiz-result-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .quiz-modal-content,
+html[data-theme="dark"] .custom-dialog,
+html[data-theme="dark"] .auth-card {
+  background: var(--card) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme="dark"] #summary .summary-text,
+html[data-theme="dark"] #rag-chat-history,
+html[data-theme="dark"] #flashcards .card-item.current {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] #flashcards .card-item.preview {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] .pill.active,
+html[data-theme="dark"] .tab.active,
+html[data-theme="dark"] .tab-btn.active {
+  background: var(--lime) !important;
+  color: #111111 !important;
+  border-color: #111111 !important;
+}
+
+html[data-theme="dark"] .item:hover,
+html[data-theme="dark"] .history-item:hover,
+html[data-theme="dark"] .btn.secondary:hover:not(:disabled) {
+  background: #263044 !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme="dark"] .quiz-option.selected {
+  background: #1F2D4D !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .quiz-explanation,
+html[data-theme="dark"] .profile-loader {
+  background: #272213 !important;
+  color: #FFE875 !important;
+  border-color: #856B1E !important;
+}
+
+html[data-theme="dark"] .mock-box {
+  background: var(--lime) !important;
+  color: #111111 !important;
+}
+
+html[data-theme="dark"] .editorial-marquee {
+  background: var(--lime) !important;
+  color: #111111 !important;
+  border-color: #111111 !important;
+}
+
+html[data-theme="dark"] footer,
+html[data-theme="dark"] footer p,
+html[data-theme="dark"] footer span,
+html[data-theme="dark"] footer a {
+  color: var(--muted) !important;
+}
+
+html[data-theme="dark"] .theme-toggle-btn {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* Contrast fixes for welcome.html feature icons, footer & login.html tabs/links */
+.feature-icon,
+.feature .icon,
+.why-icon,
+.card .icon,
+.icon-circle {
+  background: var(--ink) !important;
+  color: var(--lime) !important;
+  border: 1.5px solid var(--ink) !important;
+}
+.feature-icon img,
+.feature .icon img,
+.icon-circle img {
+  filter: brightness(0) invert(1);
+}
+html[data-theme="dark"] .feature-icon,
+html[data-theme="dark"] .feature .icon,
+html[data-theme="dark"] .why-icon,
+html[data-theme="dark"] .card .icon,
+html[data-theme="dark"] .icon-circle {
+  background: var(--cobalt) !important;
+  border-color: var(--cobalt) !important;
+}
+
+footer,
+footer p,
+footer span,
+footer div,
+footer a {
+  color: var(--ink-soft) !important;
+}
+footer a:hover {
+  color: var(--cobalt) !important;
+}
+
+/* Auth tabs & links (fixes invisible white-on-white active Login tab) */
+.tab,
+.tab-btn,
+.auth-tabs button,
+.tabs button {
+  color: var(--ink) !important;
+  background: transparent !important;
+  border: 1.5px solid transparent !important;
+  font-weight: 700 !important;
+}
+.tab.active,
+.tab-btn.active,
+.auth-tabs button.active,
+.tabs button.active {
+  background: var(--ink) !important;
+  color: var(--lime) !important;
+  border-color: var(--ink) !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+a:not(.btn):not(.pill):not(.mock-box):not(.ncert-pdf-link) {
+  color: var(--cobalt) !important;
+}
+a:not(.btn):not(.pill):not(.mock-box):not(.ncert-pdf-link):hover {
+  text-decoration: underline;
+}
+
+/* Floating Light / Dark toggle pill */
+.theme-toggle-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 9999;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.theme-toggle-btn:hover {
+  background: var(--butter);
+  color: #111111;
+  transform: translate(-1px, -1px);
+}
+
 /* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .editorial-marquee-track,

@@ -18,12 +18,16 @@
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.16);
 
-  /* Soft, human pastel accents (no neon green, no glaring yellow) */
+  /* Soft, human pastel accents: muted pastel neon-green + warm brownish sand */
+  --lime-pastel: #B2D874;
+  --lime-band: #A6C86D;
+  --lime-soft: rgba(178, 216, 116, 0.14);
+  --lime-border: rgba(178, 216, 116, 0.34);
   --accent: #6F86D6;         /* muted periwinkle */
   --accent-hover: #5D74C7;
-  --accent-soft: #26314A;    /* subtle slate-blue active pill */
+  --accent-soft: #26314A;
   --accent-text: #D0DAFA;
-  --sand: #CFC09B;           /* soft muted warm sand (replaces bright yellow) */
+  --sand: #CFC09B;           /* soft muted warm brownish sand */
   --sand-soft: rgba(207, 192, 155, 0.14);
   --rose-soft: rgba(229, 134, 134, 0.14);
   --rose: #E5A0A0;
@@ -235,9 +239,9 @@ button:disabled {
 .pill.active,
 .tab.active,
 .tab-btn.active {
-  background: var(--accent-soft) !important;
-  color: var(--accent-text) !important;
-  border: 1px solid rgba(111, 134, 214, 0.38) !important;
+  background: var(--lime-soft) !important;
+  color: var(--lime-pastel) !important;
+  border: 1px solid var(--lime-border) !important;
 }
 
 /* Inputs & Selects */
@@ -348,7 +352,7 @@ textarea::placeholder {
   background: rgba(255, 255, 255, 0.08) !important;
 }
 #flashcards .flashcard-scrollbar-thumb {
-  background: var(--accent) !important;
+  background: var(--lime-pastel) !important;
 }
 
 /* Doubt Clearing — clean open typography (no boxes!) */
@@ -465,11 +469,15 @@ textarea::placeholder {
   color: var(--ink-soft) !important;
 }
 
-/* Welcome page accents & marquee (muted warm sand with dark readable text) */
+/* Welcome page: BytLearn sits below "Learn Byte by Byte with" in its original blue gradient */
 .hero .gradient-text {
-  background: none !important;
-  -webkit-text-fill-color: #9EB2F0 !important;
-  color: #9EB2F0 !important;
+  display: block !important;
+  margin-top: 6px;
+  background: linear-gradient(90deg, #67e8f9, #93c5fd) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
   font-family: var(--font-serif) !important;
   font-style: italic !important;
   font-weight: 400 !important;
@@ -481,22 +489,22 @@ textarea::placeholder {
   box-shadow: none !important;
 }
 .stats .card h3 {
-  color: #9EB2F0 !important;
+  color: var(--lime-pastel) !important;
   font-family: var(--font-mono) !important;
 }
 .stats .card p {
   color: var(--muted) !important;
 }
 .editorial-marquee {
-  background: var(--sand-soft) !important;
-  color: var(--sand) !important;
-  border: 1px solid rgba(207, 192, 155, 0.28) !important;
+  background: var(--lime-band) !important;
+  color: #141911 !important;
+  border: 1px solid rgba(178, 216, 116, 0.45) !important;
   border-radius: 10px !important;
   padding: 10px 0;
   overflow: hidden;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

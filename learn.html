@@ -1999,7 +1999,7 @@ button:disabled {opacity:.72;cursor:not-allowed}
         const totalTime = Math.floor((Date.now() - quizStartTime) / 1000);
         let correctCount = 0;
         let wrongCount = 0;
-        let unansweredCount = 0;
+        let skippedCount = unansweredCount;
         let marksObtained = 0;
         let maxMarks = 4 * quizData.length;
         let percentage = 0;
@@ -2035,7 +2035,7 @@ button:disabled {opacity:.72;cursor:not-allowed}
               }
               correctCount = typeof graded.correct_count === 'number' ? graded.correct_count : 0;
               wrongCount = typeof graded.wrong_count === 'number' ? graded.wrong_count : 0;
-              unansweredCount = typeof graded.unanswered_count === 'number' ? graded.unanswered_count : 0;
+              skippedCount = typeof graded.unanswered_count === 'number' ? graded.unanswered_count : unansweredCount;
               marksObtained = typeof graded.marks_obtained === 'number' ? graded.marks_obtained : (4 * correctCount - wrongCount);
               maxMarks = typeof graded.max_marks === 'number' ? graded.max_marks : (4 * quizData.length);
               percentage = typeof graded.score === 'number'
@@ -2068,7 +2068,7 @@ button:disabled {opacity:.72;cursor:not-allowed}
                 <div class="quiz-result-detail-label">Wrong</div>
               </div>
               <div class="quiz-result-detail">
-                <div class="quiz-result-detail-value" style="color:#94a3b8;">${unansweredCount}</div>
+                <div class="quiz-result-detail-value" style="color:#94a3b8;">${skippedCount}</div>
                 <div class="quiz-result-detail-label">Skipped</div>
               </div>
               <div class="quiz-result-detail">

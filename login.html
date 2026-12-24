@@ -455,6 +455,11 @@
     }
   </style>
   <script src="api-config.js"></script>
+  <style>
+    .btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:byt-spin .75s linear infinite;vertical-align:-2px;margin-right:7px}
+    @keyframes byt-spin{to{transform:rotate(360deg)}}
+    button:disabled{opacity:.72;cursor:not-allowed}
+  </style>
 </head>
 
 <body>
@@ -941,6 +946,11 @@
         return;
       }
 
+      var regBtn = registerForm.querySelector('button[type="submit"]');
+      var prevRegHtml = regBtn ? regBtn.innerHTML : '';
+      if (regBtn) { regBtn.disabled = true; regBtn.innerHTML = '<span class="btn-spinner"></span>Creating account & sending OTP…'; }
+      showMessage(registerMessage, 'Please wait — creating your account and waking up the server…', 'success');
+
       try {
         var res = await api('/register', {
           method: 'POST',
@@ -956,6 +966,7 @@
         if (!res.ok) {
           var data = await res.json();
           showMessage(registerMessage, data.detail || 'Registration failed.', 'error');
+          if (regBtn) { regBtn.disabled = false; regBtn.innerHTML = prevRegHtml; }
           return;
         }
         
@@ -969,6 +980,7 @@
         
       } catch (err) {
         showMessage(registerMessage, 'Registration failed: ' + err.message, 'error');
+        if (regBtn) { regBtn.disabled = false; regBtn.innerHTML = prevRegHtml; }
       }
     });
 
@@ -977,6 +989,10 @@
       
       var email = document.getElementById('loginEmail').value.trim().toLowerCase();
       var password = document.getElementById('loginPassword').value;
+      var loginBtn = loginForm.querySelector('button[type="submit"]');
+      var prevLoginHtml = loginBtn ? loginBtn.innerHTML : '';
+      if (loginBtn) { loginBtn.disabled = true; loginBtn.innerHTML = '<span class="btn-spinner"></span>Signing in…'; }
+      showMessage(loginMessage, 'Signing you in — this can take a moment while the server wakes up…', 'success');
 
       try {
         var res = await api('/login', {
@@ -991,6 +1007,7 @@
         if (!res.ok) {
           var data = await res.json();
           showMessage(loginMessage, data.detail || 'Login failed.', 'error');
+          if (loginBtn) { loginBtn.disabled = false; loginBtn.innerHTML = prevLoginHtml; }
           return;
         }
         

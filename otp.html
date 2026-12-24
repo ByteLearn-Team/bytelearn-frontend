@@ -297,6 +297,11 @@
     }
   </style>
   <script src="api-config.js"></script>
+  <style>
+    .btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:byt-spin .75s linear infinite;vertical-align:-2px;margin-right:7px}
+    @keyframes byt-spin{to{transform:rotate(360deg)}}
+    button:disabled{opacity:.72;cursor:not-allowed}
+  </style>
 </head>
 
 <body>
@@ -375,6 +380,10 @@
         return;
       }
       
+      const verifyBtn = otpForm.querySelector('button[type="submit"]');
+      const prevVerifyHtml = verifyBtn ? verifyBtn.innerHTML : '';
+      if (verifyBtn) { verifyBtn.disabled = true; verifyBtn.innerHTML = '<span class="btn-spinner"></span>Verifying…'; }
+
       try {
         // Send verification request to backend API
         const response = await api('/verify_otp', {
@@ -400,14 +409,20 @@
           // Verification failed - display error
           const errorData = await response.json();
           showMessage(errorData.detail || 'Invalid OTP', 'error');
+          if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.innerHTML = prevVerifyHtml; }
         }
       } catch (error) {
         showMessage('Verification failed: ' + error.message, 'error');
+        if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.innerHTML = prevVerifyHtml; }
       }
     });
 
     // Handle OTP resend request
     document.getElementById('resendBtn').onclick = async function() {
+      const resendBtn = this;
+      const prevResendHtml = resendBtn.innerHTML;
+      resendBtn.disabled = true;
+      resendBtn.innerHTML = '<span class="btn-spinner"></span>Sending…';
       try {
         const response = await api('/send_otp', {
           method: 'POST',
@@ -426,6 +441,9 @@
         }
       } catch (error) {
         showMessage('Failed to resend OTP: ' + error.message, 'error');
+      } finally {
+        resendBtn.disabled = false;
+        resendBtn.innerHTML = prevResendHtml;
       }
     };
   </script>

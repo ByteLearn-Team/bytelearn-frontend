@@ -1195,19 +1195,18 @@
 #flashcards .flashcard-prompt {font-size:14px;color:#ded7ff}
 #flashcards .card-item p {margin:0.3em 0}
 </style><style>
-#flashcards .flashcard-container {position:relative;height:auto;min-height:360px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:18px 72px 32px;box-sizing:border-box;perspective:1200px;overflow:hidden;margin:0 auto;width:100%}
-#flashcards .card-item {grid-area:1/1;left:auto!important;right:auto!important;margin:0 auto!important;position:relative;justify-self:center;align-self:center;width:100%;max-width:560px;min-height:300px;height:auto;box-sizing:border-box;transition:transform .36s ease,opacity .32s ease;backface-visibility:hidden}
-#flashcards .card-item:not(.current){position:absolute;top:50%;left:50%!important;margin:0!important;pointer-events:none;opacity:0;transform:translate(calc(-50% + var(--shift)), -50%) scale(.68);z-index:1;max-height:300px;overflow:hidden}
-#flashcards .card-item.preview{opacity:.42;transform:translate(calc(-50% + var(--shift)), -50%) scale(.78);z-index:2;background-color:#32395e}
+#flashcards .grid {position:relative;padding:24px 18px 28px;box-sizing:border-box}
+#flashcards .flashcard-container {position:relative;height:auto;min-height:330px;display:flex;align-items:center;justify-content:center;padding:12px 64px 20px;box-sizing:border-box;perspective:1200px;overflow:hidden;margin:0 auto;width:100%}
+#flashcards .card-item {position:absolute;top:50%;left:50%!important;right:auto!important;margin:0!important;width:min(540px, calc(100% - 140px));min-height:290px;height:auto;box-sizing:border-box;transition:transform .34s ease,opacity .3s ease;backface-visibility:hidden}
+#flashcards .card-item:not(.current){pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.75);z-index:1;max-height:290px;overflow:hidden}
+#flashcards .card-item.preview{opacity:.28;z-index:2;background-color:#2c3556}
+#flashcards .card-item.preview[style*="-"]{transform:translate(calc(-50% - 260px), -50%) scale(.76)}
+#flashcards .card-item.preview:not([style*="-"]){transform:translate(calc(-50% + 260px), -50%) scale(.76)}
 #flashcards .card-item.preview .flashcard-prompt{visibility:hidden}
-#flashcards .card-item.current{position:relative;left:auto!important;right:auto!important;top:auto!important;margin:0 auto!important;transform:none;justify-self:center;align-self:center;z-index:5;box-sizing:border-box;width:100%;max-width:560px;height:auto;min-height:300px;overflow:visible;padding:clamp(22px,3vw,38px);background-color:#27365b}
-#flashcards .nav-arrow {z-index:12;top:50%;transform:translateY(-50%)}
-#flashcards .nav-arrow.left {left:16px}
-#flashcards .nav-arrow.right {right:16px}
-#rag-chat-history .chat-msg {text-align:left;line-height:1.65;padding:12px 15px;border-radius:12px;margin-bottom:10px;overflow-wrap:anywhere}
-#rag-chat-history .chat-msg.user {background:rgba(59,130,246,0.16);border:1px solid rgba(147,197,253,0.25)}
-#rag-chat-history .chat-msg.tutor {background:rgba(15,23,42,0.52);border:1px solid rgba(255,255,255,0.12)}
-#rag-chat-history .chat-src {display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;font-size:12px;color:#cbd5e1;background:rgba(255,255,255,0.08)}
+#flashcards .card-item.current{position:relative!important;top:auto!important;left:auto!important;right:auto!important;margin:0 auto!important;transform:none!important;z-index:5;width:min(540px, 100%);min-height:290px;height:auto;overflow:visible;padding:clamp(22px,3vw,38px);background-color:#27365b}
+#flashcards .nav-arrow {position:absolute;z-index:12;top:50%;transform:translateY(-50%)}
+#flashcards .nav-arrow.left {left:20px}
+#flashcards .nav-arrow.right {right:20px}
 .btn-spinner {display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:byt-spin .75s linear infinite;vertical-align:-2px;margin-right:7px}
 @keyframes byt-spin {to{transform:rotate(360deg)}}
 button:disabled {opacity:.72;cursor:not-allowed}
@@ -1717,14 +1716,14 @@ button:disabled {opacity:.72;cursor:not-allowed}
           isFirstDoubt = false;
         }
 
-        ragChatHistory.innerHTML += `<div class="chat-msg user"><strong style="color:#93c5fd;">You</strong><div style="color:#fff;margin-top:4px;">${escapeText(question)}</div></div>`;
+        ragChatHistory.innerHTML += `<div style="text-align:left;margin-bottom:12px;line-height:1.6;"><span style="font-weight:700;color:#a5d8ff;">You:</span> <span style="color:#fff;">${escapeText(question)}</span></div>`;
         ragChatInput.value = '';
         ragChatInput.disabled = true;
         const askBtn = ragChatForm.querySelector('button[type="submit"]');
         const prevAskHtml = askBtn ? askBtn.innerHTML : '';
         if (askBtn) { askBtn.disabled = true; askBtn.innerHTML = '<span class="btn-spinner"></span>Thinking…'; }
         const loadingId = 'rag-loading-' + Date.now();
-        ragChatHistory.innerHTML += `<div id="${loadingId}" class="chat-msg tutor" style="color:#cbd5e1;"><span class="btn-spinner"></span>Searching NCERT & preparing explanation…</div>`;
+        ragChatHistory.innerHTML += `<div id="${loadingId}" style="color:#cbd5e1;text-align:left;margin-bottom:12px;"><span class="btn-spinner"></span>Checking NCERT…</div>`;
         ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
 
         try {
@@ -1746,8 +1745,8 @@ button:disabled {opacity:.72;cursor:not-allowed}
           
           if (backendRes.ok && backendData && backendData.answer) {
             document.getElementById(loadingId)?.remove();
-            const srcText = (backendData.sources || []).map(r => escapeText(r.chapter || '') + ' · p. ' + Number(r.page)).join('  •  ');
-            ragChatHistory.innerHTML += `<div class="chat-msg tutor"><strong style="color:#ffe066;">${escapeText(backendData.mode)}</strong><div style="color:#e2e8f0;margin-top:6px;">${escapeText(backendData.answer).replaceAll('\n','<br>')}</div>${srcText ? `<div class="chat-src">📖 ${srcText}</div>` : ''}</div>`;
+            const srcText = (backendData.sources || []).map(r => escapeText(r.chapter || '') + ' p. ' + Number(r.page)).join(' · ');
+            ragChatHistory.innerHTML += `<div style="text-align:left;margin-bottom:16px;line-height:1.65;"><span style="font-weight:700;color:#ffe066;">${escapeText(backendData.mode)}</span><br><span style="color:var(--muted);">${escapeText(backendData.answer).replaceAll('\n','<br>')}</span>${srcText ? `<br><small style="color:#94a3b8;">${srcText}</small>` : ''}</div>`;
             ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
             ragChatInput.disabled = false;
             if (askBtn) { askBtn.disabled = false; askBtn.innerHTML = prevAskHtml; }
@@ -1757,7 +1756,7 @@ button:disabled {opacity:.72;cursor:not-allowed}
           }
         } catch (err) {
           document.getElementById(loadingId)?.remove();
-          ragChatHistory.innerHTML += `<div class="chat-msg tutor" style="color:#fca5a5;">Error: Could not get answer. ${escapeText(err.message)}</div>`;
+          ragChatHistory.innerHTML += `<div style="color:#fca5a5;text-align:left;margin-bottom:12px;">Error: Could not get answer. ${escapeText(err.message)}</div>`;
           ragChatHistory.scrollTop = ragChatHistory.scrollHeight;
           ragChatInput.disabled = false;
           if (askBtn) { askBtn.disabled = false; askBtn.innerHTML = prevAskHtml; }

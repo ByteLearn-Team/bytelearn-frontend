@@ -636,6 +636,11 @@
     }
   </style>
   <script src="api-config.js"></script>
+  <style>
+    .btn-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;border-radius:50%;animation:byt-spin .75s linear infinite;vertical-align:-2px;margin-right:7px}
+    @keyframes byt-spin{to{transform:rotate(360deg)}}
+    button:disabled{opacity:.72;cursor:not-allowed}
+  </style>
 </head>
 
 <body>
@@ -902,6 +907,11 @@
     }
 
     async function fetchAndRenderStatistics(studentId) {
+      const loadingMsg = '<div class="li" style="opacity:.85;"><span class="btn-spinner"></span>Loading your progress data… (server may be waking up)</div>';
+      ['topicBars', 'suggestionsList', 'activityList'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = loadingMsg;
+      });
       try {
         const response = await api(`/students/${studentId}/statistics`);
         
@@ -1134,13 +1144,28 @@
 
     profilePictureInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
-      if (file) {
-        if (file.size > 2 * 1024 * 1024) { showMessage(editMessage, 'Image size should be less than 2MB', 'error'); return; }
-        if (!file.type.startsWith('image/')) { showMessage(editMessage, 'Please select a valid image file', 'error'); return; }
-        const reader = new FileReader();
-        reader.onload = (event) => { currentProfilePicture = event.target.result; updatePreview(currentProfilePicture); };
-        reader.readAsDataURL(file);
-      }
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { showMessage(editMessage, 'Please select a valid image file', 'error'); return; }
+      if (file.size > 10 * 1024 * 1024) { showMessage(editMessage, 'Image size should be less than 10MB', 'error'); return; }
+      // Resize & compress to a crisp 320px JPEG so uploads are fast and always accepted by the API.
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 320;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentProfilePicture = canvas.toDataURL('image/jpeg', 0.85);
+          updatePreview(currentProfilePicture);
+        };
+        img.onerror = () => showMessage(editMessage, 'Could not read image file.', 'error');
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
     });
 
     removePictureBtn.addEventListener('click', () => {
@@ -1153,6 +1178,10 @@
       e.preventDefault();
       const newName = document.getElementById('editName').value.trim();
       if (!newName) { showMessage(editMessage, 'Name cannot be empty', 'error'); return; }
+
+      const saveBtn = editProfileForm.querySelector('button[type="submit"]');
+      const prevSaveHtml = saveBtn ? saveBtn.innerHTML : '';
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.innerHTML = '<span class="btn-spinner"></span>Saving…'; }
 
       try {
         const response = await api(`/students/${profileData.student_id}`, {
@@ -1177,6 +1206,8 @@
 
       } catch (error) {
         showMessage(editMessage, 'Error updating profile: ' + error.message, 'error');
+      } finally {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = prevSaveHtml; }
       }
     });
   </script>

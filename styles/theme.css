@@ -628,6 +628,50 @@ h1.heading .gradient-text,
   font-weight: 400 !important;
 }
 
+/* Bring matching lime-green & cobalt-blue cohesion to "Why Choose BytLearn?" */
+#why-choose h2 .gradient-text {
+  background: linear-gradient(90deg, #67E8F9 0%, #60A5FA 55%, #818CF8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #60A5FA !important;
+  font-family: var(--font-serif) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+#why-choose .feature {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-md) !important;
+  transition: border-color 0.18s ease !important;
+}
+#why-choose .feature:nth-child(odd) {
+  border-top: 2px solid rgba(182, 230, 69, 0.7) !important;
+}
+#why-choose .feature:nth-child(even) {
+  border-top: 2px solid rgba(96, 165, 250, 0.75) !important;
+}
+#why-choose .feature:nth-child(odd) .icon-circle {
+  background: rgba(182, 230, 69, 0.14) !important;
+  border: 1px solid rgba(182, 230, 69, 0.48) !important;
+}
+#why-choose .feature:nth-child(even) .icon-circle {
+  background: rgba(79, 123, 255, 0.16) !important;
+  border: 1px solid rgba(96, 165, 250, 0.5) !important;
+}
+#why-choose .feature:nth-child(odd) h3 {
+  color: var(--lime-pastel) !important;
+}
+#why-choose .feature:nth-child(even) h3 {
+  color: #93C5FD !important;
+}
+#why-choose .feature:nth-child(odd):hover {
+  border-color: rgba(182, 230, 69, 0.65) !important;
+}
+#why-choose .feature:nth-child(even):hover {
+  border-color: rgba(96, 165, 250, 0.7) !important;
+}
+
 @media (max-width: 640px) {
   header.container > .row {
     border-radius: var(--radius-md) !important;

@@ -565,6 +565,69 @@ footer a:hover {
   * { transition: none !important; }
 }
 
+/* Marquee text must be crisp dark ink on lime green (overrides global span color) */
+.editorial-marquee,
+.editorial-marquee span,
+.editorial-marquee-track,
+.editorial-marquee-track span {
+  color: #11160A !important;
+  font-weight: 700 !important;
+}
+
+/* Remove translucent hover glow / halo on cards & tab panels — keep crisp thin border only */
+.card::before,
+.card::after,
+.tab::before,
+.tab::after,
+.pill::before,
+.pill::after,
+section.card:hover,
+.tab.card:hover,
+#summary:hover,
+#flashcards:hover,
+#doubts:hover,
+#quizzes:hover {
+  background: var(--card) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  border-color: var(--line-strong) !important;
+  opacity: 1 !important;
+}
+.card::before,
+.card::after,
+.tab::before,
+.tab::after,
+.pill::before,
+.pill::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Remove global hover border-radius distortion on Quick Quiz / Study tabs */
+#summary, #flashcards, #doubts, #quizzes,
+section.card {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--line) !important;
+  background: var(--card) !important;
+  transition: border-color 0.16s ease !important;
+}
+
+/* Restore vivid blue gradient on hero BytLearn (below "Learn Byte by Byte with") */
+h1.heading .gradient-text,
+.hero .heading .gradient-text,
+.hero .gradient-text {
+  display: block !important;
+  margin-top: 6px !important;
+  background: linear-gradient(90deg, #67E8F9 0%, #60A5FA 55%, #818CF8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #60A5FA !important;
+  font-family: var(--font-serif) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
 @media (max-width: 640px) {
   header.container > .row {
     border-radius: var(--radius-md) !important;
